@@ -65,9 +65,11 @@ p{margin:0}
    ========================================================= */
 .hero{
   position:relative;
+  margin:var(--hero-inset);
+  border-radius:var(--r-hero);
   overflow:hidden;
   min-height:clamp(600px, 61.7vw, 940px);
-  --hpad:var(--pad);
+  --hpad:calc(var(--pad) - var(--hero-inset));
   display:flex;flex-direction:column;
   color:#fff;
   isolation:isolate;
