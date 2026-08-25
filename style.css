@@ -326,7 +326,7 @@ p{margin:0}
 .about{padding:clamp(34px,4.6vw,70px) 0 clamp(30px,3.9vw,60px);background:var(--page)}
 .about-grid{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,.58fr);gap:clamp(20px,2.6vw,40px)}
 .about-faces{display:flex;gap:clamp(9px,1.05vw,16px);margin-top:clamp(38px,5.5vw,84px)}
-.face{width:clamp(74px,7.76vw,118px);aspect-ratio:118/137;border-radius:14px}
+.face{width:clamp(74px,7.76vw,118px);aspect-ratio:1;border-radius:50%}
 
 .big-quote-text{
   font-size:clamp(21px,2.83vw,43px);

@@ -9,6 +9,33 @@
      Self-contained SVG data-URIs so the page works offline.
      Swap any of these for real <img>/<video> assets later.
      --------------------------------------------------------- */
+  /* Real photo assignments per placeholder key.
+     Sources: Unsplash CDN + randomuser.me — both verified 200 at wiring time. */
+  const IMG = {
+    hero:    'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=1800&q=80&auto=format&fit=crop',
+    clinic1: 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600&q=80&auto=format&fit=crop',
+    man1:    'https://randomuser.me/api/portraits/men/32.jpg',
+    woman1:  'https://randomuser.me/api/portraits/women/44.jpg',
+    chair1:  'https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=1200&q=80&auto=format&fit=crop',
+    doctor:  'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=900&q=80&auto=format&fit=crop',
+    woman2:  'https://randomuser.me/api/portraits/women/72.jpg',
+    room:    'https://images.unsplash.com/photo-1616391182219-e080b4d1043a?w=1400&q=80&auto=format&fit=crop',
+    model:   'https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=700&q=80&auto=format&fit=crop',
+    patient: 'https://images.unsplash.com/photo-1552693673-1bf958298935?w=900&q=80&auto=format&fit=crop',
+    room2:   'https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&q=80&auto=format&fit=crop',
+    man2:    'https://randomuser.me/api/portraits/men/45.jpg',
+    woman3:  'https://randomuser.me/api/portraits/women/26.jpg',
+    post1:   'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=800&q=80&auto=format&fit=crop',
+    post2:   'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=800&q=80&auto=format&fit=crop',
+    post3:   'https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=800&q=80&auto=format&fit=crop',
+    a1:      'https://randomuser.me/api/portraits/women/68.jpg',
+    a2:      'https://randomuser.me/api/portraits/men/76.jpg',
+    a3:      'https://randomuser.me/api/portraits/women/44.jpg',
+    a4:      'https://randomuser.me/api/portraits/women/26.jpg',
+    a5:      'https://randomuser.me/api/portraits/women/44.jpg',
+    a6:      'https://randomuser.me/api/portraits/men/32.jpg'
+  };
+
   const PH = {
     hero:    { a:'#1D4148', b:'#3E6A6E', c:'#8FA7A4', kind:'scene',   label:'' },
     clinic1: { a:'#2D5C74', b:'#5E93A8', c:'#BFD8E0', kind:'scene',   label:'' },
@@ -95,14 +122,25 @@
     return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
   }
 
-  document.querySelectorAll('[data-ph]').forEach(function (el) {
-    const cfg = PH[el.dataset.ph];
-    if (!cfg) return;
+  function paintPh(el) {
+    const key = el.dataset.ph;
+    const cfg = PH[key];
+    const url = IMG[key];
     const r = el.getBoundingClientRect();
     const w = Math.max(60, Math.round(r.width) || 400);
     const h = Math.max(60, Math.round(r.height) || 300);
-    el.style.backgroundImage = svgURI(cfg, w, h);
-  });
+    const fallback = cfg ? svgURI(cfg, w, h) : '';
+    if (fallback) el.style.backgroundImage = fallback;
+    if (!url) return;
+    const img = new Image();
+    img.onload = function () {
+      el.style.backgroundImage = 'url("' + url + '")';
+      el.dataset.imgLoaded = '1';
+    };
+    img.src = url;
+  }
+
+  document.querySelectorAll('[data-ph]').forEach(paintPh);
 
   /* ---------------------------------------------------------
      2. RULER MARQUEE
@@ -344,8 +382,9 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', function () {
     paintReveals();
-    // regenerate placeholders at the new size
+    // regenerate SVG fallbacks at the new size, but keep any real image already loaded
     document.querySelectorAll('[data-ph]').forEach(function (el) {
+      if (el.dataset.imgLoaded === '1') return;
       const cfg = PH[el.dataset.ph];
       if (!cfg) return;
       const r = el.getBoundingClientRect();
