@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dentora — Family-Friendly Dental Care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= OUTER MOCKUP SHELL ================= -->
+<div class="shell">
+<div class="site" id="site">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="home">
+    <div class="hero-media">
+      <div class="hero-img ph" data-ph="hero"></div>
+      <div class="hero-scrim"></div>
+    </div>
+
+    <!-- NAV -->
+    <header class="nav">
+      <a class="logo" href="#home">
+        <svg class="logo-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3.6c-1.5-1-3.2-1.3-4.7-.8C5.3 3.5 4.2 5.4 4.2 8c0 1.9.4 3.6.9 5.4.5 1.8.8 3.5 1 5.2.1 1.2.9 2 1.9 2 1 0 1.6-.7 1.8-1.9l.5-3c.2-1.1.8-1.7 1.7-1.7s1.5.6 1.7 1.7l.5 3c.2 1.2.8 1.9 1.8 1.9 1 0 1.8-.8 1.9-2 .2-1.7.5-3.4 1-5.2.5-1.8.9-3.5.9-5.4 0-2.6-1.1-4.5-3.1-5.2-1.5-.5-3.2-.2-4.7.8z" fill="currentColor"/>
+        </svg>
+        <span>Dentora</span>
+      </a>
+
+      <nav class="nav-pills" id="navPills">
+        <a class="npill is-active" href="#home">Home</a>
+        <a class="npill" href="#services">Services</a>
+        <a class="npill" href="#about">About Us</a>
+        <a class="npill" href="#testimonial">Testimonial</a>
+        <a class="npill" href="#contact">Contact</a>
+      </nav>
+
+      <a class="btn-white nav-cta" href="#contact">Book a Call</a>
+    </header>
+
+    <!-- HERO BODY -->
+    <div class="hero-body">
+      <h1 class="hero-title">
+        <span class="line" data-anim="rise"><span>Family-Friendly</span></span>
+        <span class="line line-2" data-anim="rise"><span>Dental Care</span></span>
+      </h1>
+
+      <p class="hero-sub" data-anim="rise">
+        Permanent natural-looking solutions to replace missing teeth<br>
+        and restore confident healthy smiles.
+      </p>
+
+      <a class="btn-white btn-lg hero-cta" href="#contact" data-anim="rise">
+        <span>Book a Appointment</span>
+        <i class="ic-circle teal">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </i>
+      </a>
+
+      <!-- glass video card -->
+      <a class="glass-card" href="#" data-anim="rise">
+        <div class="gc-thumb ph" data-ph="clinic1">
+          <span class="gc-play">
+            <svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5-9-5.5z" fill="currentColor"/></svg>
+          </span>
+        </div>
+        <p class="gc-text">Restore natural healthy<br>confident dental growth.</p>
+        <div class="gc-foot">
+          <span class="gc-rate">
+            <svg class="star" viewBox="0 0 24 24"><path d="m12 2.6 2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.5 6.2 20.55l1.1-6.5-4.7-4.6 6.5-.95L12 2.6z" fill="#FBBF24"/></svg>
+            <b>4.9</b> <span class="muted">[Rating]</span>
+          </span>
+          <svg class="gc-arrow" viewBox="0 0 24 24" fill="none"><path d="M8 16 16 8M9.5 8H16v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </a>
+
+      <!-- service pills -->
+      <div class="svc-pills" id="services">
+        <div class="svc-row">
+          <button class="spill is-active">Dental Checkup</button>
+          <button class="spill">Teeth Cleaning</button>
+        </div>
+        <div class="svc-row">
+          <button class="spill">Tooth Filling</button>
+          <button class="spill">Gum Treatment</button>
+          <button class="spill">Retainers</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO FOOTER BAR -->
+    <div class="hero-bar">
+      <span class="hb-left">Your Teeth Our Sceience</span>
+      <span class="hb-mid">
+        <button class="hb-nav" id="prevSlide">Preview</button>
+        <span class="hb-count"><b id="slideNum">01</b> <i>/</i> 08</span>
+        <button class="hb-nav" id="nextSlide">Next</button>
+      </span>
+      <span class="hb-right">Scroll for More</span>
+    </div>
+  </section>
+
+  <!-- ================= RULER STRIP ================= -->
+  <div class="ruler">
+    <div class="ruler-track" id="rulerTrack"></div>
+  </div>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-left">
+          <span class="badge" data-anim="rise">About Us</span>
+          <div class="about-faces" data-anim="rise">
+            <div class="face ph" data-ph="man1"></div>
+            <div class="face ph" data-ph="woman1"></div>
+          </div>
+        </div>
+
+        <div class="about-right">
+          <h2 class="reveal-text big-quote-text" data-reveal>We deliver personalized dental treatments with modern technology and gentle care ensuring healthy confident smiles for every patient.</h2>
+        </div>
+      </div>
+
+      <div class="about-bottom">
+        <div class="stats">
+          <p class="stats-label" data-anim="rise">Thousands Trust Us for Smiles!</p>
+          <div class="stat-row">
+            <div class="stat" data-anim="rise"><b data-count="98" data-suffix="%">98%</b><span>Satisfaction Rate</span></div>
+            <div class="stat" data-anim="rise"><b data-count="2" data-suffix="k+">2k+</b><span>Smiles Transformed</span></div>
+            <div class="stat" data-anim="rise"><b data-count="4.9" data-suffix="*">4.9*</b><span>Customer Rating</span></div>
+          </div>
+        </div>
+        <div class="about-img ph" data-ph="chair1" data-anim="rise"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURE TREATMENT ================= -->
+  <section class="feature">
+    <div class="wrap">
+      <span class="badge" data-anim="rise">Feature Treatment</span>
+      <h2 class="h2" data-anim="rise">Advanced Dental Care<br>for a Healthier Smile</h2>
+      <p class="lede" data-anim="rise">Join hundreds of patients achieving healthier, brighter smiles through expert<br>dental care and personalized treatments.</p>
+
+      <div class="feature-grid">
+        <!-- left : call card + doctor info -->
+        <div class="feat-left">
+          <div class="call-card" data-anim="rise">
+            <div class="cc-doc ph" data-ph="doctor"></div>
+            <div class="cc-pip ph" data-ph="woman2"></div>
+            <div class="cc-controls">
+              <span class="cc-btn">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 4a2.6 2.6 0 0 0-2.6 2.6v5a2.6 2.6 0 0 0 5.2 0v-5A2.6 2.6 0 0 0 12 4z" fill="currentColor"/><path d="M6 11.4a6 6 0 0 0 12 0M12 17.4V20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </span>
+              <span class="cc-btn">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="3.2" y="6.6" width="12" height="10.8" rx="2.6" fill="currentColor"/><path d="m16.6 12 4.2-2.8v5.6L16.6 12z" fill="currentColor"/></svg>
+              </span>
+              <span class="cc-btn cc-end">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M3.4 13.8c4.7-4.6 12.5-4.6 17.2 0 .8.8.7 1.9-.1 2.6l-1.6 1.3c-.7.6-1.7.5-2.3-.2l-1.2-1.4c-.3-.4-.8-.6-1.3-.6h-4.2c-.5 0-1 .2-1.3.6l-1.2 1.4c-.6.7-1.6.8-2.3.2l-1.6-1.3c-.8-.7-.9-1.8-.1-2.6z" fill="currentColor"/></svg>
+              </span>
+            </div>
+          </div>
+
+          <div class="doc-info">
+            <h3 class="doc-name" data-anim="rise">Dr. Daniel Carter</h3>
+            <p class="doc-role" data-anim="rise">Lead Dental Specialist</p>
+            <p class="doc-rate" data-anim="rise">
+              <svg class="star" viewBox="0 0 24 24"><path d="m12 2.6 2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.5 6.2 20.55l1.1-6.5-4.7-4.6 6.5-.95L12 2.6z" fill="#FBBF24"/></svg>
+              <b>4.9</b> <span class="muted">[45+ reviews]</span>
+            </p>
+            <p class="doc-copy" data-anim="rise">Join hundreds of patients achieving<br>healthier, brighter smiles through<br>expert dental care and</p>
+            <a class="btn-teal" href="#contact" data-anim="rise">
+              <span>Book Appointment</span>
+              <i class="ic-circle white">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </i>
+            </a>
+          </div>
+        </div>
+
+        <!-- right : room photo + floating stat card -->
+        <div class="feat-right" data-anim="rise">
+          <div class="room ph" data-ph="room"></div>
+          <div class="stat-card">
+            <div class="sc-top">
+              <div class="sc-cell">
+                <p class="sc-k">Recommended<br>Checkups per Year</p>
+                <p class="sc-v"><b>2</b> <span>Visits</span></p>
+              </div>
+              <div class="sc-div"></div>
+              <div class="sc-cell sc-right">
+                <p class="sc-k">Average<br>Treatment Time</p>
+                <p class="sc-v"><b>40</b> <span>Mins</span></p>
+              </div>
+            </div>
+            <div class="sc-line"></div>
+            <div class="sc-bot">
+              <p class="sc-k2">Today's Appointment Progress</p>
+              <p class="sc-pct">60%</p>
+            </div>
+            <div class="sc-bars" id="scBars"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHY CHOOSE ================= -->
+  <section class="why">
+    <div class="wrap why-head">
+      <h2 class="h2" data-anim="rise">Why Choose<br>Precision Dental?</h2>
+      <div class="arrows" data-anim="rise">
+        <button class="arw arw-ghost" id="whyPrev" aria-label="Previous">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M19 12H6M11 5.5 5.5 12 11 18.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="arw arw-teal" id="whyNext" aria-label="Next">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 5.5 18.5 12 13 18.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="why-rail" id="whyRail">
+      <div class="why-track" id="whyTrack">
+        <article class="wcard wcard-white">
+          <h3>Complete Oral<br>Care Solutions</h3>
+          <div class="wcard-img ph" data-ph="model"></div>
+        </article>
+
+        <article class="wcard wcard-teal">
+          <div class="wc-top">
+            <span class="avstack">
+              <i class="ph" data-ph="a1"></i><i class="ph" data-ph="a2"></i><i class="ph" data-ph="a3"></i>
+            </span>
+            <span class="wc-join">3.5K+ join the smiles</span>
+          </div>
+          <div class="wc-bottom">
+            <span class="chip">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M7 4h10v3a5 5 0 0 1-10 0V4z" fill="currentColor"/><path d="M17 5h2.2a2.8 2.8 0 0 1-2.8 4M7 5H4.8A2.8 2.8 0 0 0 7.6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12 12v4M9 20h6M10.5 16h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              Rewards
+            </span>
+            <p class="wc-copy"><em>Maintain your preventive care streak and</em> earn exclusive whitening and cosmetic rewards.</p>
+          </div>
+        </article>
+
+        <article class="wcard wcard-photo">
+          <div class="wcard-img ph" data-ph="patient"></div>
+        </article>
+
+        <article class="wcard wcard-white wcard-stat">
+          <h3 class="wc-big">98<span>%</span></h3>
+          <p class="wc-sub">Reliable Oral Health<br>Diagnostics</p>
+          <div class="wc-bars">
+            <div class="wb"><span style="height:52%"></span><em>Mar</em></div>
+            <div class="wb"><span class="wb-hi" style="height:78%"></span><em>Apr</em></div>
+            <div class="wb"><span style="height:62%"></span><em>May</em></div>
+          </div>
+        </article>
+
+        <article class="wcard wcard-white">
+          <h3>Gentle Modern<br>Treatment Rooms</h3>
+          <div class="wcard-img ph" data-ph="room2"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIAL ================= -->
+  <section class="testi" id="testimonial">
+    <div class="wrap">
+      <div class="testi-grid">
+        <div class="testi-left">
+          <span class="badge" data-anim="rise">Testimonial</span>
+          <div class="testi-face ph" data-ph="man2" data-anim="rise"></div>
+          <div class="testi-meta" data-anim="rise"><span>Happy Patients</span><span>2026</span></div>
+        </div>
+
+        <div class="testi-mid">
+          <span class="qmark">&ldquo;</span>
+          <blockquote class="reveal-text testi-quote" data-reveal>We deliver personalized dental treatments modern technology and gentle care ensuring healthy confident smiles for every patient. healthy confident smiles for every patient.</blockquote>
+          <p class="testi-name" data-anim="rise">Savannah Nguyen</p>
+          <p class="testi-role" data-anim="rise">Medical Assistant</p>
+        </div>
+
+        <div class="testi-right">
+          <div class="testi-face2 ph" data-ph="woman3" data-anim="rise"></div>
+          <div class="arrows testi-arrows" data-anim="rise">
+            <button class="arw arw-ghost" id="tPrev" aria-label="Previous">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M19 12H6M11 5.5 5.5 12 11 18.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="arw arw-teal" id="tNext" aria-label="Next">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 5.5 18.5 12 13 18.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INSIGHTS / BLOG ================= -->
+  <section class="insights">
+    <div class="wrap">
+      <div class="ins-head">
+        <span class="badge" data-anim="rise">Our Insights</span>
+        <h2 class="h2 ins-title" data-anim="rise">Advanced Dental Care Ensures<br>Precision Comfort And Long<br>Lasting Healthy Smiles.</h2>
+      </div>
+
+      <div class="ins-grid">
+        <article class="post" data-anim="rise">
+          <div class="post-img ph" data-ph="post1"><span class="post-chip">Dental Health</span></div>
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="pm-left"><i class="pm-av ph" data-ph="a4"></i><span><b>Sarah Johnson</b><em>10 Min read</em></span></span>
+              <span class="pm-date">• March 12, 2026</span>
+            </div>
+            <h3 class="post-title">Professional Cleaning vs. Regular Brushing</h3>
+            <a class="learn" href="#">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 7v5a3 3 0 0 0 3 3h12M15 11l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Learn More
+            </a>
+          </div>
+        </article>
+
+        <article class="post" data-anim="rise">
+          <div class="post-img ph" data-ph="post2"><span class="post-chip">Dental Health</span></div>
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="pm-left"><i class="pm-av ph" data-ph="a5"></i><span><b>Nataly Birch</b><em>10 Min read</em></span></span>
+              <span class="pm-date">• March 12, 2026</span>
+            </div>
+            <h3 class="post-title">Important signs that indicate it’s time to visit dentist</h3>
+            <a class="learn" href="#">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 7v5a3 3 0 0 0 3 3h12M15 11l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Learn More
+            </a>
+          </div>
+        </article>
+
+        <article class="post" data-anim="rise">
+          <div class="post-img ph" data-ph="post3"><span class="post-chip">Dental Health</span></div>
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="pm-left"><i class="pm-av ph" data-ph="a6"></i><span><b>Cody Fisher</b><em>6 Min read</em></span></span>
+              <span class="pm-date">• March 12, 2026</span>
+            </div>
+            <h3 class="post-title">Professional Cleaning vs. Regular Brushing</h3>
+            <a class="learn" href="#">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 7v5a3 3 0 0 0 3 3h12M15 11l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Learn More
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <div class="ins-cta" data-anim="rise">
+        <a class="btn-teal" href="#">
+          <span>Read More Blog</span>
+          <i class="ic-circle white">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="foot" id="contact">
+    <div class="wrap">
+      <div class="foot-top">
+        <h2 class="h2" data-anim="rise">Your Smile Matters<br>Connect With Us Today</h2>
+        <div class="foot-news">
+          <p data-anim="rise">Join our newsletter to receive the latest oral health<br>tips special offers and clinic updates.</p>
+          <form class="news-form" data-anim="rise" onsubmit="return false">
+            <svg class="nf-ic" viewBox="0 0 24 24" fill="none"><rect x="3" y="5.5" width="18" height="13" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="m4 8 7.1 4.6a1.7 1.7 0 0 0 1.8 0L20 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <input type="email" placeholder="Your Email Address" aria-label="Your Email Address">
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="foot-line"></div>
+
+      <div class="foot-cols">
+        <div class="fcol">
+          <h4>COMPANY</h4>
+          <a href="#home">Home</a><a href="#services">Services</a><a href="#about">About Us</a><a href="#">Dentist</a>
+        </div>
+        <div class="fcol">
+          <h4>RESOURCES</h4>
+          <a href="#contact">Contact Us</a><a href="#">Blog</a><a href="#">Faq</a><a href="#">404 Error</a>
+        </div>
+        <div class="fcol">
+          <h4>LEGAL</h4>
+          <a href="#">Privacy Policy</a><a href="#">Terms and Conditions</a><a href="#">License</a><a href="#">Instruction</a>
+        </div>
+        <div class="fcol fcol-wide">
+          <h4>WED LOVE TO HELP YOU WITH EASE</h4>
+          <a class="fmail" href="mailto:hellodentora@gmail.com">hellodentora@gmail.com</a>
+          <p class="ffollow">Follow Us</p>
+          <div class="socials">
+            <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.5l.4-2.9h-2.9V8.8c0-.85.24-1.42 1.45-1.42h1.55V4.78c-.27-.04-1.2-.12-2.28-.12-2.25 0-3.79 1.37-3.79 3.9v2.14H8v2.9h2.43V21h3.07z" fill="currentColor"/></svg></a>
+            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.7" stroke="currentColor" stroke-width="1.7"/><circle cx="16.9" cy="7.1" r="1.1" fill="currentColor"/></svg></a>
+            <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M17.2 3.8h2.9l-6.35 7.26L21.3 20.2h-5.8l-4.1-5.36-4.68 5.36H3.8l6.8-7.77L3.2 3.8h5.95l3.7 4.9 4.35-4.9zm-1.02 14.65h1.6L8.1 5.45H6.38l9.8 13z" fill="currentColor"/></svg></a>
+            <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M21.4 8.2a2.5 2.5 0 0 0-1.75-1.77C18.1 6 12 6 12 6s-6.1 0-7.65.43A2.5 2.5 0 0 0 2.6 8.2C2.2 9.76 2.2 12 2.2 12s0 2.24.4 3.8a2.5 2.5 0 0 0 1.75 1.77C5.9 18 12 18 12 18s6.1 0 7.65-.43a2.5 2.5 0 0 0 1.75-1.77c.4-1.56.4-3.8.4-3.8s0-2.24-.4-3.8zM10.1 14.95v-5.9L15.2 12l-5.1 2.95z" fill="currentColor"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="wordmark" aria-hidden="true">Dentora</div>
+
+      <div class="foot-bar">
+        <span>©2026 All Rights Reserved</span>
+        <span>Terms &amp; Conditions</span>
+        <span>Privacy &amp; Policy</span>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /.site -->
+</div><!-- /.shell -->
+
+<script src="script.js"></script>
+</body>
+</html>

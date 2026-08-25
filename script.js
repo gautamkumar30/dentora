@@ -1,0 +1,356 @@
+/* =========================================================
+   DENTORA — interactions
+   ========================================================= */
+(function () {
+  'use strict';
+
+  /* ---------------------------------------------------------
+     1. PLACEHOLDER MEDIA
+     Self-contained SVG data-URIs so the page works offline.
+     Swap any of these for real <img>/<video> assets later.
+     --------------------------------------------------------- */
+  const PH = {
+    hero:    { a:'#1D4148', b:'#3E6A6E', c:'#8FA7A4', kind:'scene',   label:'' },
+    clinic1: { a:'#2D5C74', b:'#5E93A8', c:'#BFD8E0', kind:'scene',   label:'' },
+    man1:    { a:'#C9B8B2', b:'#8E7A72', c:'#EDE3DD', kind:'person',  label:'' },
+    woman1:  { a:'#D3C2B4', b:'#957C68', c:'#F2E8DD', kind:'person',  label:'' },
+    chair1:  { a:'#9EC2C6', b:'#5C8A93', c:'#DCEBEC', kind:'scene',   label:'' },
+    doctor:  { a:'#C3D8EF', b:'#93B5D8', c:'#F2F6FB', kind:'doctor',  label:'' },
+    woman2:  { a:'#BFD4C6', b:'#7FA089', c:'#EAF1EA', kind:'person',  label:'' },
+    room:    { a:'#DDE9E6', b:'#A9BEBD', c:'#F4F8F7', kind:'room',    label:'' },
+    model:   { a:'#CFD9D6', b:'#7E8C8A', c:'#EFF3F2', kind:'scene',   label:'' },
+    patient: { a:'#9FC2DF', b:'#5E86AA', c:'#E4EFF7', kind:'scene',   label:'' },
+    room2:   { a:'#D6E4E8', b:'#93AEB6', c:'#F1F6F7', kind:'room',    label:'' },
+    man2:    { a:'#E4DED4', b:'#B0A392', c:'#F6F2EA', kind:'person',  label:'' },
+    woman3:  { a:'#CBD9DC', b:'#8FA6AE', c:'#EEF4F5', kind:'person',  label:'' },
+    post1:   { a:'#B9CFE0', b:'#7096B4', c:'#E7F0F6', kind:'scene',   label:'' },
+    post2:   { a:'#AFC2D4', b:'#657F9B', c:'#E2EAF2', kind:'scene',   label:'' },
+    post3:   { a:'#8FB6D8', b:'#4E7CA8', c:'#DCE9F4', kind:'scene',   label:'' },
+    a1:{a:'#D6C4B8',b:'#9A8271',c:'#F0E7DE',kind:'person'},
+    a2:{a:'#C6D2DC',b:'#8496A6',c:'#E9EEF3',kind:'person'},
+    a3:{a:'#DCC9C6',b:'#A88E8A',c:'#F3EAE8',kind:'person'},
+    a4:{a:'#D9C7BC',b:'#A08774',c:'#F1E9E2',kind:'person'},
+    a5:{a:'#C3CFD9',b:'#7E90A0',c:'#E7ECF1',kind:'person'},
+    a6:{a:'#DBC8C2',b:'#A78C84',c:'#F2E9E6',kind:'person'}
+  };
+
+  function svgURI(cfg, w, h) {
+    const id = 'g' + Math.random().toString(36).slice(2, 8);
+    const id2 = 'v' + Math.random().toString(36).slice(2, 8);
+    const n = Math.min(w, h);
+    let art = '';
+
+    if (cfg.kind === 'person' || cfg.kind === 'doctor') {
+      const cy = h * 0.38, r = n * 0.19;
+      art =
+        `<path d="M${w / 2 - r * 2.4} ${h + r * .35} a${r * 2.4} ${r * 2.2} 0 0 1 ${r * 4.8} 0z" fill="${cfg.b}" opacity=".7"/>` +
+        `<ellipse cx="${w / 2}" cy="${cy}" rx="${r * .84}" ry="${r}" fill="${cfg.b}" opacity=".62"/>` +
+        `<path d="M${w / 2 - r * .84} ${cy - r * .22} a${r * .84} ${r * .95} 0 0 1 ${r * 1.68} 0 q${-r * .3} ${-r * .45} ${-r * .84} ${-r * .45} q${-r * .54} 0 ${-r * .84} ${r * .45}z" fill="${cfg.b}" opacity=".45"/>`;
+      if (cfg.kind === 'doctor') {
+        const cx = w / 2;
+        art =
+          `<ellipse cx="${cx}" cy="${cy}" rx="${r * .84}" ry="${r}" fill="#C9A896"/>` +
+          `<path d="M${cx - r * .86} ${cy - r * .18} a${r * .86} ${r} 0 0 1 ${r * 1.72} 0 q${-r * .34} ${-r * .52} ${-r * .86} ${-r * .52} q${-r * .52} 0 ${-r * .86} ${r * .52}z" fill="#3B2F2A"/>` +
+          `<path d="M${cx - r * 2.5} ${h + r * .4} a${r * 2.5} ${r * 2.3} 0 0 1 ${r * 5} 0z" fill="#FAFCFE"/>` +
+          `<path d="M${cx - r * .62} ${cy + r * .92} q${r * .62} ${r * .8} ${r * 1.24} 0 l${r * .5} ${r * .55} q${-r * 1.36} ${r * .9} ${-r * 2.24} 0z" fill="#E8EEF4"/>` +
+          `<path d="M${cx - r * .30} ${cy + r * 1.10} v${r * 1.25} a${r * .46} ${r * .46} 0 0 0 ${r * .92} 0 v${-r * 1.05}" stroke="#8FA5B8" stroke-width="${r * .1}" fill="none" stroke-linecap="round"/>` +
+          `<circle cx="${cx + r * .62}" cy="${cy + r * 2.42}" r="${r * .2}" fill="#8FA5B8"/>`;
+      }
+    } else if (cfg.kind === 'room') {
+      art =
+        `<rect x="0" y="0" width="${w}" height="${h * .58}" fill="#F7FAFA"/>` +
+        `<g opacity=".55" fill="${cfg.b}">` +
+        Array.from({ length: 10 }, (_, i) => `<rect x="${w * (.03 + i * .098)}" y="0" width="${w * .042}" height="${h * .56}" rx="2"/>`).join('') +
+        `</g>` +
+        `<rect x="0" y="${h * .56}" width="${w}" height="${h * .44}" fill="${cfg.a}"/>` +
+        `<rect x="${w * .04}" y="${h * .40}" width="${w * .40}" height="${h * .30}" rx="${n * .07}" fill="#3B4147" opacity=".82"/>` +
+        `<rect x="${w * .10}" y="${h * .62}" width="${w * .62}" height="${h * .26}" rx="${n * .09}" fill="#4A5157" opacity=".85"/>` +
+        `<rect x="${w * .56}" y="${h * .42}" width="${w * .40}" height="${h * .26}" rx="${n * .05}" fill="#D3DEDE"/>` +
+        `<rect x="${w * .62}" y="${h * .03}" width="${w * .06}" height="${h * .26}" rx="${n * .025}" fill="#C7D3D3"/>` +
+        `<rect x="${w * .50}" y="${h * .27}" width="${w * .30}" height="${w * .045}" rx="${n * .02}" fill="#C7D3D3"/>` +
+        `<circle cx="${w * .50}" cy="${h * .30}" r="${n * .055}" fill="#5B6469"/>` +
+        `<g stroke="#B9C6C6" stroke-width="${n * .012}" opacity=".9">` +
+        Array.from({ length: 5 }, (_, i) => `<path d="M${w * (.60 + i * .045)} ${h * .68} v${h * .16}"/>`).join('') +
+        `</g>`;
+    } else {
+      art =
+        `<circle cx="${w * .70}" cy="${h * .40}" r="${n * .42}" fill="${cfg.c}" opacity=".45"/>` +
+        `<circle cx="${w * .74}" cy="${h * .34}" r="${n * .20}" fill="#FFFFFF" opacity=".22"/>` +
+        `<circle cx="${w * .18}" cy="${h * .76}" r="${n * .40}" fill="${cfg.b}" opacity=".45"/>` +
+        `<path d="M0 ${h * .80} Q ${w * .32} ${h * .56} ${w * .68} ${h * .74} T ${w} ${h * .66} L${w} ${h} L0 ${h}z" fill="${cfg.b}" opacity=".42"/>` +
+        `<path d="M0 ${h * .92} Q ${w * .45} ${h * .70} ${w} ${h * .88} L${w} ${h} L0 ${h}z" fill="${cfg.a}" opacity=".35"/>`;
+    }
+
+    const svg =
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">` +
+      `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">` +
+      `<stop offset="0" stop-color="${cfg.a}"/><stop offset="1" stop-color="${cfg.b}"/>` +
+      `</linearGradient>` +
+      `<radialGradient id="${id2}" cx="50%" cy="42%" r="78%">` +
+      `<stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".26"/>` +
+      `</radialGradient></defs>` +
+      `<rect width="${w}" height="${h}" fill="url(#${id})"/>${art}` +
+      `<rect width="${w}" height="${h}" fill="url(#${id2})"/></svg>`;
+
+    return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+  }
+
+  document.querySelectorAll('[data-ph]').forEach(function (el) {
+    const cfg = PH[el.dataset.ph];
+    if (!cfg) return;
+    const r = el.getBoundingClientRect();
+    const w = Math.max(60, Math.round(r.width) || 400);
+    const h = Math.max(60, Math.round(r.height) || 300);
+    el.style.backgroundImage = svgURI(cfg, w, h);
+  });
+
+  /* ---------------------------------------------------------
+     2. RULER MARQUEE
+     --------------------------------------------------------- */
+  (function ruler() {
+    const track = document.getElementById('rulerTrack');
+    if (!track) return;
+    const steps = ['Smile Assessment', 'Care Planning', 'Treatment Process', 'Dental Maintenance'];
+    let html = '';
+    for (let pass = 0; pass < 2; pass++) {            // duplicated for seamless loop
+      for (let i = 0; i < steps.length * 2; i++) {
+        html += '<span class="rl-ticks"></span><span class="rl-label">' + steps[i % steps.length] + '</span>';
+      }
+    }
+    track.innerHTML = html;
+  })();
+
+  /* ---------------------------------------------------------
+     3. APPOINTMENT PROGRESS BARS (60%)
+     --------------------------------------------------------- */
+  (function bars() {
+    const host = document.getElementById('scBars');
+    if (!host) return;
+    const total = 30, filled = Math.round(total * 0.6);
+    for (let i = 0; i < total; i++) {
+      const b = document.createElement('i');
+      if (i < filled) { b.dataset.fill = '1'; }
+      host.appendChild(b);
+    }
+    const io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        host.querySelectorAll('[data-fill]').forEach(function (b, i) {
+          setTimeout(function () { b.classList.add('on'); }, i * 26);
+        });
+        io.disconnect();
+      });
+    }, { threshold: .4 });
+    io.observe(host);
+  })();
+
+  /* ---------------------------------------------------------
+     4. SCROLL REVEAL ([data-anim="rise"])
+     --------------------------------------------------------- */
+  (function rise() {
+    const els = document.querySelectorAll('[data-anim="rise"]:not(.hero-sub):not(.hero-cta):not(.glass-card)');
+    const io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        const sibs = Array.prototype.slice.call(e.target.parentElement.children)
+          .filter(function (n) { return n.matches('[data-anim="rise"]'); });
+        const i = Math.max(0, sibs.indexOf(e.target));
+        e.target.style.transitionDelay = Math.min(i * 70, 420) + 'ms';
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      });
+    }, { threshold: .12, rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+
+  /* ---------------------------------------------------------
+     5. WORD-BY-WORD SCROLL-LINKED TEXT REVEAL
+     (About headline + Testimonial quote)
+     --------------------------------------------------------- */
+  const revealBlocks = [];
+  document.querySelectorAll('[data-reveal]').forEach(function (el) {
+    const words = el.textContent.trim().split(/\s+/);
+    el.innerHTML = words
+      .map(function (w) { return '<span class="w">' + w + '</span>'; })
+      .join(' ');
+    revealBlocks.push({ el: el, words: el.querySelectorAll('.w') });
+  });
+
+  function paintReveals() {
+    const vh = window.innerHeight;
+    revealBlocks.forEach(function (b) {
+      const r = b.el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      // progress: starts when block top hits 82% of viewport, ends at 34%
+      const start = vh * 0.86;
+      const end = vh * 0.32;
+      let p = (start - r.top) / (start - end);
+      p = Math.max(0, Math.min(1, p));
+      const lit = Math.round(p * b.words.length);
+      b.words.forEach(function (w, i) { w.classList.toggle('on', i < lit); });
+    });
+  }
+
+  /* ---------------------------------------------------------
+     6. "WHY CHOOSE" CAROUSEL
+     --------------------------------------------------------- */
+  (function whyCarousel() {
+    const rail = document.getElementById('whyRail');
+    const track = document.getElementById('whyTrack');
+    const prev = document.getElementById('whyPrev');
+    const next = document.getElementById('whyNext');
+    if (!rail || !track) return;
+
+    let index = 0;
+    // matches the reference: the deck starts slightly scrolled so card 1 is clipped
+    const START_OFFSET = Math.round(Math.min(150, rail.clientWidth * 0.108));
+
+    function maxIndex() {
+      const cards = track.children;
+      let w = 0;
+      for (let i = 0; i < cards.length; i++) w += cards[i].offsetWidth + 16;
+      const over = w - rail.clientWidth + START_OFFSET;
+      return Math.max(0, Math.ceil(over / 320));
+    }
+    function step(i) {
+      const c = track.children[Math.min(i, track.children.length - 1)];
+      return c ? c.offsetWidth + 16 : 320;
+    }
+    function apply() {
+      let x = START_OFFSET;
+      for (let i = 0; i < index; i++) x += step(i);
+      const cards = track.children;
+      let total = 0;
+      for (let i = 0; i < cards.length; i++) total += cards[i].offsetWidth + 16;
+      x = Math.min(x, Math.max(0, total - rail.clientWidth + 16));
+      track.style.transform = 'translate3d(' + (-x) + 'px,0,0)';
+      prev.disabled = index <= 0 && START_OFFSET === 0;
+      next.disabled = index >= maxIndex();
+    }
+    next.addEventListener('click', function () { index = Math.min(index + 1, maxIndex()); apply(); });
+    prev.addEventListener('click', function () { index = Math.max(index - 1, 0); apply(); });
+    window.addEventListener('resize', apply);
+    requestAnimationFrame(apply);
+  })();
+
+  /* ---------------------------------------------------------
+     7. TESTIMONIAL SLIDER
+     --------------------------------------------------------- */
+  (function testiSlider() {
+    const data = [
+      {
+        q: 'We deliver personalized dental treatments modern technology and gentle care ensuring healthy confident smiles for every patient. healthy confident smiles for every patient.',
+        n: 'Savannah Nguyen', r: 'Medical Assistant'
+      },
+      {
+        q: 'From the first consultation to the final checkup the team explained every step clearly. My treatment was painless and the results completely changed how I smile.',
+        n: 'Marcus Reed', r: 'Product Designer'
+      },
+      {
+        q: 'Modern equipment gentle hands and a clinic that actually runs on time. Dentora made routine dental care something our whole family looks forward to.',
+        n: 'Amara Osei', r: 'School Teacher'
+      }
+    ];
+    const quote = document.querySelector('.testi-quote');
+    const name = document.querySelector('.testi-name');
+    const role = document.querySelector('.testi-role');
+    const prev = document.getElementById('tPrev');
+    const next = document.getElementById('tNext');
+    if (!quote || !prev) return;
+    let i = 0;
+
+    function render(dir) {
+      i = (i + dir + data.length) % data.length;
+      const d = data[i];
+      [quote, name, role].forEach(function (el) { el.style.opacity = '0'; el.style.transform = 'translateY(10px)'; el.style.transition = 'opacity .3s, transform .3s'; });
+      setTimeout(function () {
+        quote.innerHTML = d.q.split(/\s+/).map(function (w) { return '<span class="w on">' + w + '</span>'; }).join(' ');
+        name.textContent = d.n;
+        role.textContent = d.r;
+        // refresh the reveal registry so scroll-linking keeps working
+        const b = revealBlocks.find(function (x) { return x.el === quote; });
+        if (b) b.words = quote.querySelectorAll('.w');
+        [quote, name, role].forEach(function (el) { el.style.opacity = ''; el.style.transform = ''; });
+      }, 300);
+    }
+    next.addEventListener('click', function () { render(1); });
+    prev.addEventListener('click', function () { render(-1); });
+  })();
+
+  /* ---------------------------------------------------------
+     8. HERO SLIDE COUNTER  (01 / 08)
+     --------------------------------------------------------- */
+  (function heroCounter() {
+    const num = document.getElementById('slideNum');
+    const prev = document.getElementById('prevSlide');
+    const next = document.getElementById('nextSlide');
+    const heroImg = document.querySelector('.hero-img');
+    if (!num) return;
+    const tints = [
+      'hue-rotate(0deg)', 'hue-rotate(14deg) saturate(1.1)', 'hue-rotate(-12deg)',
+      'saturate(.85) brightness(1.05)', 'hue-rotate(22deg)', 'contrast(1.06)',
+      'hue-rotate(-22deg) saturate(1.15)', 'brightness(.95)'
+    ];
+    let n = 1;
+    function set(d) {
+      n = ((n - 1 + d + 8) % 8) + 1;
+      num.textContent = String(n).padStart(2, '0');
+      if (heroImg) {
+        heroImg.style.transition = 'filter .7s cubic-bezier(.16,1,.3,1), opacity .35s';
+        heroImg.style.opacity = '.55';
+        heroImg.style.filter = tints[n - 1];
+        setTimeout(function () { heroImg.style.opacity = '1'; }, 220);
+      }
+    }
+    next.addEventListener('click', function () { set(1); });
+    prev.addEventListener('click', function () { set(-1); });
+  })();
+
+  /* ---------------------------------------------------------
+     9. NAV / SERVICE PILL ACTIVE STATE
+     --------------------------------------------------------- */
+  document.querySelectorAll('.svc-pills .spill').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.svc-pills .spill').forEach(function (x) { x.classList.remove('is-active'); });
+      b.classList.add('is-active');
+    });
+  });
+
+  (function navSpy() {
+    const links = Array.prototype.slice.call(document.querySelectorAll('.npill'));
+    const targets = links.map(function (l) { return document.querySelector(l.getAttribute('href')); });
+    function spy() {
+      let best = 0;
+      targets.forEach(function (t, i) {
+        if (!t) return;
+        const r = t.getBoundingClientRect();
+        if (r.top <= window.innerHeight * 0.4) best = i;
+      });
+      links.forEach(function (l, i) { l.classList.toggle('is-active', i === best); });
+    }
+    window.addEventListener('scroll', spy, { passive: true });
+    spy();
+  })();
+
+  /* ---------------------------------------------------------
+     10. rAF SCROLL LOOP
+     --------------------------------------------------------- */
+  let ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { paintReveals(); ticking = false; });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () {
+    paintReveals();
+    // regenerate placeholders at the new size
+    document.querySelectorAll('[data-ph]').forEach(function (el) {
+      const cfg = PH[el.dataset.ph];
+      if (!cfg) return;
+      const r = el.getBoundingClientRect();
+      el.style.backgroundImage = svgURI(cfg, Math.max(60, Math.round(r.width)), Math.max(60, Math.round(r.height)));
+    });
+  });
+  paintReveals();
+})();
