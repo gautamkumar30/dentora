@@ -57,7 +57,7 @@ window.DentoraI18n = {
     'services.note':  'Prices are honest starting points — your written treatment plan lists every item before we begin. Cashless with 12+ insurers, 3/6/12-month EMI on treatments above ₹15,000.',
     'svc.checkup.h':      'Dental Checkup',
     'svc.checkup.p':      'Complete exam, digital X-ray, and a written treatment plan you can take home.',
-    'svc.checkup.price':  'From ₹0 · first visit free',
+    'svc.checkup.price':  'From ₹200 · includes exam & plan',
     'svc.cleaning.h':     'Teeth Cleaning',
     'svc.cleaning.p':     'Scaling and polishing to remove tartar and stains — usually done in a single 30-min visit.',
     'svc.cleaning.price': 'From ₹800',
@@ -319,7 +319,7 @@ window.DentoraI18n = {
 
     'svc.checkup.h':      'பல் பரிசோதனை',
     'svc.checkup.p':      'முழுமையான பரிசோதனை, டிஜிட்டல் X-ray, மற்றும் நீங்கள் வீட்டிற்கு எடுத்துச் செல்லக்கூடிய எழுத்துப்பூர்வ சிகிச்சை திட்டம்.',
-    'svc.checkup.price':  '₹0 முதல் · முதல் வருகை இலவசம்',
+    'svc.checkup.price':  '₹200 முதல் · பரிசோதனை & திட்டம் அடங்கும்',
     'svc.cleaning.h':     'பல் சுத்தம்',
     'svc.cleaning.p':     'கல்மற்றும் கறைகளை நீக்க அளவீடு மற்றும் மெருகூட்டல் — பொதுவாக ஒரு 30-நிமிட வருகையில் முடிக்கப்படும்.',
     'svc.cleaning.price': '₹800 முதல்',
