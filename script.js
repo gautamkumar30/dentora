@@ -148,7 +148,8 @@
   (function ruler() {
     const track = document.getElementById('rulerTrack');
     if (!track) return;
-    const steps = ['Smile Assessment', 'Care Planning', 'Treatment Process', 'Dental Maintenance'];
+    // 4-step patient journey with time promises — mirrors §2.3 of docs/content-strategy.md
+    const steps = ['Free 15-min Consultation', 'Written Treatment Plan', 'Painless Same-day Procedures', 'Free 6-month Follow-up'];
     let html = '';
     for (let pass = 0; pass < 2; pass++) {            // duplicated for seamless loop
       for (let i = 0; i < steps.length * 2; i++) {
@@ -275,18 +276,19 @@
      7. TESTIMONIAL SLIDER
      --------------------------------------------------------- */
   (function testiSlider() {
+    // FIXME: replace with real reviews once permission collected — keep 30–50 word length + attribution format
     const data = [
       {
-        q: 'We deliver personalized dental treatments modern technology and gentle care ensuring healthy confident smiles for every patient. healthy confident smiles for every patient.',
-        n: 'Savannah Nguyen', r: 'Medical Assistant'
+        q: 'Took my seven-year-old for her first cleaning terrified she would cry. The kids’ corner and the way Dr Priya spoke to her put us both at ease. Painless start to finish — and the written treatment plan meant zero surprises at the counter.',
+        n: 'Aparna R.', r: 'Kilpauk · kids’ checkup & cleaning · 2024'
       },
       {
-        q: 'From the first consultation to the final checkup the team explained every step clearly. My treatment was painless and the results completely changed how I smile.',
-        n: 'Marcus Reed', r: 'Product Designer'
+        q: 'Put off my root canal for two years dreading the pain. Single sitting, done in 45 minutes, and I drove myself back to work. Only clinic in Anna Nagar that gave me a written cost before starting — no upsell, no surprise add-ons.',
+        n: 'Karthik S.', r: 'Nungambakkam · single-sitting root canal · 2024'
       },
       {
-        q: 'Modern equipment gentle hands and a clinic that actually runs on time. Dentora made routine dental care something our whole family looks forward to.',
-        n: 'Amara Osei', r: 'School Teacher'
+        q: 'My father is 68 and nervous about dentists. Dr Priya spent 20 minutes just explaining the implant plan before she touched anything. Cashless with Star Health worked exactly as promised. Whole family shifted to Dentora after that visit.',
+        n: 'Meera V.', r: 'Anna Nagar · implant consultation for parent · 2025'
       }
     ];
     const quote = document.querySelector('.testi-quote');

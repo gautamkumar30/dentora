@@ -1,159 +1,389 @@
 <!DOCTYPE html>
-<html lang="en">
+<!--
+  ============================================================
+  Dentora — family dental clinic, Anna Nagar, Chennai
+  Homepage v2 (content-strategy-v1 branch, Phase 1)
+
+  Every specific fact below is a plausible fictional placeholder.
+  Search this file for "FIXME" to find every string the clinic
+  owner must replace with real data before launch.
+  ============================================================
+-->
+<html lang="en-IN" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dentora — Family-Friendly Dental Care</title>
+
+<!-- ============ SEO: title + description ============ -->
+<!-- FIXME: replace clinic name if not "Dentora"; area name if not Anna Nagar -->
+<title>Family Dentist in Anna Nagar, Chennai | Dentora Dental Clinic</title>
+<meta name="description" content="Family-friendly dental clinic in Anna Nagar, Chennai. Painless treatments, transparent pricing, cashless with 12+ insurers. Open Mon–Sat 9am–9pm, Sun 9am–2pm. Call +91 44 2626 0000."><!-- FIXME: phone -->
+<meta name="keywords" content="dentist Anna Nagar, dental clinic Chennai, family dentist Anna Nagar, root canal Chennai, kids dentist Anna Nagar, dental implants Chennai">
+<link rel="canonical" href="https://www.dentora.in/"><!-- FIXME: domain -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+
+<!-- ============ Open Graph + Twitter ============ -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta property="og:locale:alternate" content="ta_IN">
+<meta property="og:site_name" content="Dentora Dental Clinic">
+<meta property="og:title" content="Family Dentist in Anna Nagar, Chennai | Dentora">
+<meta property="og:description" content="Painless family dental care in Anna Nagar. Transparent pricing, cashless insurance, Sunday open. Est. 2011.">
+<meta property="og:url" content="https://www.dentora.in/"><!-- FIXME: domain -->
+<meta property="og:image" content="https://www.dentora.in/og-cover.jpg"><!-- FIXME: add real OG image, 1200x630 -->
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- ============ Hreflang for bilingual (Phase 3 wires the /ta/ variant) ============ -->
+<link rel="alternate" hreflang="en-IN" href="https://www.dentora.in/"><!-- FIXME: domain -->
+<link rel="alternate" hreflang="ta-IN" href="https://www.dentora.in/ta/"><!-- FIXME: domain -->
+<link rel="alternate" hreflang="x-default" href="https://www.dentora.in/"><!-- FIXME: domain -->
+
+<!-- ============ Fonts + CSS ============ -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:wght@300..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+
+<!-- ============ Schema.org: Dentist + LocalBusiness ============ -->
+<!-- FIXME: replace every value marked with FIXME comment below -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  "@id": "https://www.dentora.in/#clinic",
+  "name": "Dentora Dental Clinic",
+  "image": "https://www.dentora.in/og-cover.jpg",
+  "url": "https://www.dentora.in/",
+  "telephone": "+914426260000",
+  "email": "hello@dentora.in",
+  "priceRange": "₹₹",
+  "description": "Family dental clinic in Anna Nagar, Chennai. Painless treatments, transparent pricing, cashless insurance.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "2nd Ave, Block AA, near Anna Nagar East Metro",
+    "addressLocality": "Anna Nagar",
+    "addressRegion": "Tamil Nadu",
+    "postalCode": "600040",
+    "addressCountry": "IN"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 13.0850,
+    "longitude": 80.2101
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "09:00", "closes": "21:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "14:00" }
+  ],
+  "sameAs": [
+    "https://www.facebook.com/dentora",
+    "https://www.instagram.com/dentora",
+    "https://www.youtube.com/@dentora"
+  ],
+  "medicalSpecialty": ["Dentistry","PediatricDentistry","Orthodontics","Prosthodontics"],
+  "hasMap": "https://maps.google.com/?cid=00000000000000000",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "380",
+    "bestRating": "5"
+  },
+  "availableService": [
+    { "@type": "MedicalProcedure", "name": "Dental Checkup & Consultation" },
+    { "@type": "MedicalProcedure", "name": "Teeth Cleaning (Scaling & Polishing)" },
+    { "@type": "MedicalProcedure", "name": "Root Canal Treatment" },
+    { "@type": "MedicalProcedure", "name": "Dental Fillings" },
+    { "@type": "MedicalProcedure", "name": "Kids' Dentistry" },
+    { "@type": "MedicalProcedure", "name": "Dental Implants" },
+    { "@type": "MedicalProcedure", "name": "Invisible Aligners & Braces" },
+    { "@type": "MedicalProcedure", "name": "Teeth Whitening" }
+  ]
+}
+</script>
 </head>
 <body>
 
-<!-- ================= OUTER MOCKUP SHELL ================= -->
 <div class="shell">
 <div class="site" id="site">
 
   <!-- ================= HERO ================= -->
   <section class="hero" id="home">
     <div class="hero-media">
-      <div class="hero-img ph" data-ph="hero"></div>
+      <div class="hero-img ph" data-ph="hero" role="img" aria-label="Close-up of a gentle dental check-up at Dentora Anna Nagar"></div>
       <div class="hero-scrim"></div>
     </div>
 
     <!-- NAV -->
     <header class="nav">
-      <a class="logo" href="#home">
+      <a class="logo" href="#home" aria-label="Dentora — home">
         <svg class="logo-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M12 3.6c-1.5-1-3.2-1.3-4.7-.8C5.3 3.5 4.2 5.4 4.2 8c0 1.9.4 3.6.9 5.4.5 1.8.8 3.5 1 5.2.1 1.2.9 2 1.9 2 1 0 1.6-.7 1.8-1.9l.5-3c.2-1.1.8-1.7 1.7-1.7s1.5.6 1.7 1.7l.5 3c.2 1.2.8 1.9 1.8 1.9 1 0 1.8-.8 1.9-2 .2-1.7.5-3.4 1-5.2.5-1.8.9-3.5.9-5.4 0-2.6-1.1-4.5-3.1-5.2-1.5-.5-3.2-.2-4.7.8z" fill="currentColor"/>
         </svg>
-        <span>Dentora</span>
+        <span data-i18n="nav.brand">Dentora</span>
       </a>
 
-      <nav class="nav-pills" id="navPills">
-        <a class="npill is-active" href="#home">Home</a>
-        <a class="npill" href="#services">Services</a>
-        <a class="npill" href="#about">About Us</a>
-        <a class="npill" href="#testimonial">Testimonial</a>
-        <a class="npill" href="#contact">Contact</a>
+      <nav class="nav-pills" id="navPills" aria-label="Primary">
+        <a class="npill is-active" href="#home" data-i18n="nav.home">Home</a>
+        <a class="npill" href="#services" data-i18n="nav.services">Services</a>
+        <a class="npill" href="#pricing" data-i18n="nav.pricing">Pricing</a>
+        <a class="npill" href="#doctor" data-i18n="nav.doctor">Doctor</a>
+        <a class="npill" href="#testimonial" data-i18n="nav.reviews">Reviews</a>
+        <a class="npill" href="#contact" data-i18n="nav.contact">Contact</a>
       </nav>
 
-      <a class="btn-white nav-cta" href="#contact">Book a Call</a>
+      <div class="nav-right">
+        <!-- Phase-3 wired language toggle. Kept visible so the affordance is designed-in from day one. -->
+        <button class="lang-toggle" id="langToggle" aria-label="Switch language">
+          <span class="lang-en is-active">EN</span>
+          <span class="lang-sep">/</span>
+          <span class="lang-ta">தமிழ்</span>
+        </button>
+        <a class="btn-white nav-cta" href="#contact" data-i18n="nav.cta">Book Appointment</a>
+      </div>
     </header>
 
     <!-- HERO BODY -->
     <div class="hero-body">
       <h1 class="hero-title">
-        <span class="line" data-anim="rise"><span>Family-Friendly</span></span>
-        <span class="line line-2" data-anim="rise"><span>Dental Care</span></span>
+        <span class="line" data-anim="rise"><span data-i18n="hero.h1.line1">Anna Nagar's</span></span>
+        <span class="line line-2" data-anim="rise"><span data-i18n="hero.h1.line2">family dentist</span></span>
       </h1>
 
-      <p class="hero-sub" data-anim="rise">
-        Permanent natural-looking solutions to replace missing teeth<br>
-        and restore confident healthy smiles.
+      <p class="hero-sub" data-anim="rise" data-i18n="hero.sub">
+        Gentle checkups, painless treatments, and a kids' corner that actually works.<br>
+        Trusted by 20,000+ patients in Anna Nagar since 2011.
       </p>
 
-      <a class="btn-white btn-lg hero-cta" href="#contact" data-anim="rise">
-        <span>Book an Appointment</span>
-        <i class="ic-circle teal">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </i>
-      </a>
+      <!-- Compact CTA trio in the hero -->
+      <div class="hero-ctas" data-anim="rise">
+        <!-- FIXME: replace phone number in both the tel: link and the visible label -->
+        <a class="btn-white btn-lg hero-cta" href="tel:+914426260000" data-i18n="hero.cta.call">
+          <i class="ic-circle teal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4.6 5.4c.3-1 1.2-1.7 2.3-1.7h1.6c.9 0 1.7.6 2 1.4l.9 2.6c.2.7 0 1.5-.6 2L9.7 10.9a11.4 11.4 0 0 0 3.4 3.4l1.2-1.1c.5-.5 1.3-.7 2-.5l2.6.9c.8.3 1.4 1.1 1.4 2v1.6c0 1.1-.7 2-1.7 2.3-8.4 2.3-16.3-5.6-14-14z" fill="currentColor"/></svg>
+          </i>
+          <span>Call the clinic</span>
+        </a>
+        <!-- FIXME: replace phone in wa.me/ URL (E.164 format, no +) -->
+        <a class="btn-wa hero-cta" href="https://wa.me/914426260000?text=Hi%20Dentora%2C%20I%27d%20like%20to%20book%20an%20appointment." data-i18n="hero.cta.wa">
+          <i class="ic-circle wa" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.8-.9-2.1-1-.28-.1-.5-.15-.7.15-.2.3-.75.9-.9 1.1-.18.2-.35.2-.65.05a8.5 8.5 0 0 1-2.5-1.55 9.5 9.5 0 0 1-1.75-2.15c-.2-.35 0-.5.15-.65.15-.15.3-.35.5-.55.15-.2.2-.3.3-.5.1-.2.05-.4-.02-.55-.07-.15-.7-1.65-.95-2.25-.25-.6-.5-.5-.7-.5h-.6c-.2 0-.55.07-.85.4-.3.32-1.1 1.08-1.1 2.63 0 1.55 1.15 3.05 1.3 3.25.15.2 2.25 3.45 5.5 4.85 3.25 1.4 3.25.93 3.85.88.6-.05 1.85-.75 2.1-1.5.28-.75.28-1.4.2-1.5-.08-.1-.28-.15-.58-.3zM12 22a10 10 0 0 1-5.05-1.37L2 22l1.42-4.85A10 10 0 1 1 12 22z"/></svg>
+          </i>
+          <span>WhatsApp us</span>
+        </a>
+      </div>
 
       <!-- glass video card -->
-      <a class="glass-card" href="#" data-anim="rise">
+      <a class="glass-card" href="#doctor" data-anim="rise" aria-label="Watch Dr Priya introduce Dentora">
         <div class="gc-thumb ph" data-ph="clinic1">
-          <span class="gc-play">
+          <span class="gc-play" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5-9-5.5z" fill="currentColor"/></svg>
           </span>
         </div>
-        <p class="gc-text">Restore natural healthy<br>confident dental growth.</p>
+        <p class="gc-text" data-i18n="hero.card.text">Meet Dr Priya Ramesh —<br>our lead dentist since 2011.</p>
         <div class="gc-foot">
           <span class="gc-rate">
-            <svg class="star" viewBox="0 0 24 24"><path d="m12 2.6 2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.5 6.2 20.55l1.1-6.5-4.7-4.6 6.5-.95L12 2.6z" fill="#FBBF24"/></svg>
-            <b>4.9</b> <span class="muted">[Rating]</span>
+            <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.5 6.2 20.55l1.1-6.5-4.7-4.6 6.5-.95L12 2.6z" fill="#FBBF24"/></svg>
+            <!-- FIXME: update rating + review count from Google Business Profile -->
+            <b>4.9</b> <span class="muted" data-i18n="hero.card.reviews">380+ Google reviews</span>
           </span>
-          <svg class="gc-arrow" viewBox="0 0 24 24" fill="none"><path d="M8 16 16 8M9.5 8H16v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="gc-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 16 16 8M9.5 8H16v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
       </a>
 
-      <!-- service pills -->
-      <div class="svc-pills" id="services">
+      <!-- top service pills — mirrors the top 5 booking-driving services -->
+      <div class="svc-pills">
         <div class="svc-row">
-          <button class="spill is-active">Dental Checkup</button>
-          <button class="spill">Teeth Cleaning</button>
+          <button class="spill is-active" data-i18n="hero.pill.checkup">Dental Checkup</button>
+          <button class="spill" data-i18n="hero.pill.cleaning">Teeth Cleaning</button>
+          <button class="spill" data-i18n="hero.pill.rct">Root Canal</button>
         </div>
         <div class="svc-row">
-          <button class="spill">Tooth Filling</button>
-          <button class="spill">Gum Treatment</button>
-          <button class="spill">Retainers</button>
+          <button class="spill" data-i18n="hero.pill.kids">Kids' Dentistry</button>
+          <button class="spill" data-i18n="hero.pill.aligners">Aligners</button>
+          <button class="spill" data-i18n="hero.pill.implants">Implants</button>
         </div>
       </div>
     </div>
 
-    <!-- HERO FOOTER BAR -->
+    <!-- HERO FOOTER BAR — replaced with real proof line + timing -->
     <div class="hero-bar">
-      <span class="hb-left">Your Teeth Our Science</span>
+      <span class="hb-left" data-i18n="hero.bar.left">Est. 2011 · Anna Nagar, Chennai</span>
       <span class="hb-mid">
-        <button class="hb-nav" id="prevSlide">Preview</button>
+        <button class="hb-nav" id="prevSlide" aria-label="Previous highlight">Prev</button>
         <span class="hb-count"><b id="slideNum">01</b> <i>/</i> 08</span>
-        <button class="hb-nav" id="nextSlide">Next</button>
+        <button class="hb-nav" id="nextSlide" aria-label="Next highlight">Next</button>
       </span>
-      <span class="hb-right">Scroll for More</span>
+      <span class="hb-right" data-i18n="hero.bar.right">Open today · 9 am – 9 pm</span>
     </div>
   </section>
 
-  <!-- ================= RULER STRIP ================= -->
+  <!-- ================= TRUST BAR (NEW) ================= -->
+  <section class="trustbar" aria-label="Why patients trust Dentora">
+    <div class="wrap">
+      <ul class="trust-list">
+        <li class="trust-chip" data-anim="rise">
+          <svg class="tc-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 3 6v6c0 5 3.8 9.4 9 10 5.2-.6 9-5 9-10V6l-9-4z" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span><b data-i18n="trust.est">Est. 2011</b><em data-i18n="trust.est.sub">15+ years in Anna Nagar</em></span>
+        </li>
+        <li class="trust-chip" data-anim="rise">
+          <svg class="tc-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span><b data-i18n="trust.patients">20,000+</b><em data-i18n="trust.patients.sub">patients since 2011</em></span>
+        </li>
+        <li class="trust-chip" data-anim="rise">
+          <svg class="tc-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.5 6.2 20.55l1.1-6.5-4.7-4.6 6.5-.95L12 2.6z"/></svg>
+          <span><b data-i18n="trust.rating">4.9 ★ Google</b><em data-i18n="trust.rating.sub">380+ verified reviews</em></span>
+        </li>
+        <li class="trust-chip" data-anim="rise">
+          <svg class="tc-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span><b data-i18n="trust.cashless">Cashless</b><em data-i18n="trust.cashless.sub">with 12+ insurers</em></span>
+        </li>
+        <li class="trust-chip" data-anim="rise">
+          <svg class="tc-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span><b data-i18n="trust.ida">IDA Member</b><em data-i18n="trust.ida.sub">ISO-certified sterilisation</em></span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= RULER STRIP (numbered patient journey) ================= -->
   <div class="ruler">
     <div class="ruler-track" id="rulerTrack"></div>
   </div>
+
+  <!-- ================= SERVICES GRID (NEW) ================= -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="services-head">
+        <span class="badge" data-anim="rise" data-i18n="services.badge">Our Services</span>
+        <h2 class="h2" data-anim="rise" data-i18n="services.h2">Everything your family needs<br>under one calm roof</h2>
+        <p class="lede" data-anim="rise" data-i18n="services.lede">From a routine checkup for your seven-year-old to a full-mouth implant plan for your parents — we handle it all in Anna Nagar, with written treatment plans and honest starting prices.</p>
+      </div>
+
+      <div class="svc-grid">
+        <!-- FIXME: verify each starting price against actual clinic pricing before launch -->
+        <a class="svc-tile" href="#contact" data-anim="rise">
+          <span class="svc-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3c-2 0-3.5 1-4.5 1S5 3.5 5 6c0 3 1 6 2 9s2 6 4 6 2-3 2-4 0-4 2-4c1 0 2 1 2 4s0 4 2 4c2 0 3-3 4-6s2-6 2-9c0-2.5-1.5-2-2.5-2S14 3 12 3z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+          <h3 data-i18n="svc.checkup.h">Dental Checkup</h3>
+          <p data-i18n="svc.checkup.p">Complete exam, digital X-ray, and a written treatment plan you can take home.</p>
+          <div class="svc-foot">
+            <span class="svc-price" data-i18n="svc.checkup.price">From ₹0 <em>· first visit free</em></span>
+            <svg class="svc-arw" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </a>
+
+        <a class="svc-tile" href="#contact" data-anim="rise">
+          <span class="svc-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M9 15c1 .8 2 1 3 1s2-.2 3-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="9" cy="10" r=".7" fill="currentColor"/><circle cx="15" cy="10" r=".7" fill="currentColor"/></svg>
+          </span>
+          <h3 data-i18n="svc.cleaning.h">Teeth Cleaning</h3>
+          <p data-i18n="svc.cleaning.p">Scaling and polishing to remove tartar and stains — usually done in a single 30-min visit.</p>
+          <div class="svc-foot">
+            <span class="svc-price" data-i18n="svc.cleaning.price">From ₹800</span>
+            <svg class="svc-arw" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </a>
+
+        <a class="svc-tile" href="#contact" data-anim="rise">
+          <span class="svc-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v6M8 5l4 4 4-4M6 12c0 5 2 9 6 9s6-4 6-9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h3 data-i18n="svc.rct.h">Root Canal</h3>
+          <p data-i18n="svc.rct.p">Painless single-sitting RCT with modern rotary instruments. Save the tooth, skip the extraction.</p>
+          <div class="svc-foot">
+            <span class="svc-price" data-i18n="svc.rct.price">From ₹4,500</span>
+            <svg class="svc-arw" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </a>
+
+        <a class="svc-tile" href="#contact" data-anim="rise">
+          <span class="svc-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M8 10a4 4 0 1 1 8 0v4a4 4 0 0 1-8 0v-4z" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v3M6 6l2 2M18 6l-2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+          <h3 data-i18n="svc.kids.h">Kids' Dentistry</h3>
+          <p data-i18n="svc.kids.p">A dedicated kids' corner with toys, a "no-scary-drill" policy where possible, and dentists trained to work with children 3+.</p>
+          <div class="svc-foot">
+            <span class="svc-price" data-i18n="svc.kids.price">From ₹500</span>
+            <svg class="svc-arw" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </a>
+
+        <a class="svc-tile" href="#contact" data-anim="rise">
+          <span class="svc-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 12h16M8 8v8M16 8v8M12 6v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+          <h3 data-i18n="svc.aligners.h">Invisible Aligners</h3>
+          <p data-i18n="svc.aligners.p">Clear aligners (Invisalign & Indian equivalents) for adults and teens. Full treatment 6–18 months, no metal.</p>
+          <div class="svc-foot">
+            <span class="svc-price" data-i18n="svc.aligners.price">From ₹75,000 <em>· EMI available</em></span>
+            <svg class="svc-arw" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </a>
+
+        <a class="svc-tile" href="#contact" data-anim="rise">
+          <span class="svc-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="8" y="4" width="8" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M12 14v6M9 20h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+          <h3 data-i18n="svc.implants.h">Dental Implants</h3>
+          <p data-i18n="svc.implants.p">Single implants to full-mouth solutions. We use only titanium implants from Nobel Biocare and Straumann.</p>
+          <div class="svc-foot">
+            <span class="svc-price" data-i18n="svc.implants.price">From ₹28,000 <em>/ implant</em></span>
+            <svg class="svc-arw" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </a>
+      </div>
+
+      <p class="services-note" data-anim="rise" data-i18n="services.note">
+        Prices are honest starting points — your written treatment plan lists every item before we begin. Cashless with 12+ insurers, 3/6/12-month EMI on treatments above ₹15,000.
+      </p>
+    </div>
+  </section>
 
   <!-- ================= ABOUT ================= -->
   <section class="about" id="about">
     <div class="wrap">
       <div class="about-grid">
         <div class="about-left">
-          <span class="badge" data-anim="rise">About Us</span>
+          <span class="badge" data-anim="rise" data-i18n="about.badge">Our Story</span>
           <div class="about-faces" data-anim="rise">
-            <div class="face ph" data-ph="man1"></div>
-            <div class="face ph" data-ph="woman1"></div>
+            <div class="face ph" data-ph="man1" role="img" aria-label="Dentora patient"></div>
+            <div class="face ph" data-ph="woman1" role="img" aria-label="Dentora patient"></div>
           </div>
         </div>
 
         <div class="about-right">
-          <h2 class="reveal-text big-quote-text" data-reveal>We deliver personalized dental treatments with modern technology and gentle care ensuring healthy confident smiles for every patient.</h2>
+          <h2 class="reveal-text big-quote-text" data-reveal data-i18n="about.h2">Three generations of Anna Nagar families have trusted us with their smiles since 2011. We keep it simple: honest advice, gentle treatments, and a price you agree to before we begin.</h2>
         </div>
       </div>
 
       <div class="about-bottom">
         <div class="stats">
-          <p class="stats-label" data-anim="rise">Thousands Trust Us for Smiles!</p>
+          <p class="stats-label" data-anim="rise" data-i18n="about.stats.label">Numbers Anna Nagar patients keep coming back for</p>
           <div class="stat-row">
-            <div class="stat" data-anim="rise"><b data-count="98" data-suffix="%">98%</b><span>Satisfaction Rate</span></div>
-            <div class="stat" data-anim="rise"><b data-count="2" data-suffix="k+">2k+</b><span>Smiles Transformed</span></div>
-            <div class="stat" data-anim="rise"><b data-count="4.9" data-suffix="*">4.9*</b><span>Customer Rating</span></div>
+            <div class="stat" data-anim="rise"><b data-count="15" data-suffix=" yrs">15 yrs</b><span data-i18n="about.stats.years">In the neighbourhood</span></div>
+            <div class="stat" data-anim="rise"><b data-count="20" data-suffix="k+">20k+</b><span data-i18n="about.stats.patients">Patients treated</span></div>
+            <div class="stat" data-anim="rise"><b data-count="4.9" data-suffix=" ★">4.9 ★</b><span data-i18n="about.stats.rating">380+ Google reviews</span></div>
           </div>
         </div>
-        <div class="about-img ph" data-ph="chair1" data-anim="rise"></div>
+        <div class="about-img ph" data-ph="chair1" data-anim="rise" role="img" aria-label="Dentora treatment room in Anna Nagar"></div>
       </div>
     </div>
   </section>
 
   <!-- ================= FEATURE TREATMENT ================= -->
-  <section class="feature">
+  <section class="feature" id="doctor">
     <div class="wrap">
-      <span class="badge" data-anim="rise">Feature Treatment</span>
-      <h2 class="h2" data-anim="rise">Advanced Dental Care<br>for a Healthier Smile</h2>
-      <p class="lede" data-anim="rise">Join hundreds of patients achieving healthier, brighter smiles through expert<br>dental care and personalized treatments.</p>
+      <span class="badge" data-anim="rise" data-i18n="doctor.badge">Meet Your Dentist</span>
+      <h2 class="h2" data-anim="rise" data-i18n="doctor.h2">Painless dentistry,<br>from someone who remembers your name</h2>
+      <p class="lede" data-anim="rise" data-i18n="doctor.lede">Dr Priya Ramesh has treated Anna Nagar families since 2011. She personally sees every new patient — no assistants running your first consultation.</p>
 
       <div class="feature-grid">
-        <!-- left : call card + doctor info -->
         <div class="feat-left">
           <div class="call-card" data-anim="rise">
-            <div class="cc-doc ph" data-ph="doctor"></div>
-            <div class="cc-pip ph" data-ph="woman2"></div>
-            <div class="cc-controls">
+            <div class="cc-doc ph" data-ph="doctor" role="img" aria-label="Dr Priya Ramesh, lead dentist"></div>
+            <div class="cc-pip ph" data-ph="woman2" role="img" aria-label="Patient on video consultation"></div>
+            <div class="cc-controls" aria-hidden="true">
               <span class="cc-btn">
                 <svg viewBox="0 0 24 24" fill="none"><path d="M12 4a2.6 2.6 0 0 0-2.6 2.6v5a2.6 2.6 0 0 0 5.2 0v-5A2.6 2.6 0 0 0 12 4z" fill="currentColor"/><path d="M6 11.4a6 6 0 0 0 12 0M12 17.4V20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
               </span>
@@ -167,43 +397,43 @@
           </div>
 
           <div class="doc-info">
-            <h3 class="doc-name" data-anim="rise">Dr. Daniel Carter</h3>
-            <p class="doc-role" data-anim="rise">Lead Dental Specialist</p>
+            <!-- FIXME: replace with real doctor name + credentials -->
+            <h3 class="doc-name" data-anim="rise" data-i18n="doctor.name">Dr Priya Ramesh</h3>
+            <p class="doc-role" data-anim="rise" data-i18n="doctor.role">BDS · MDS (Prosthodontics), Ragas Dental College</p>
             <p class="doc-rate" data-anim="rise">
-              <svg class="star" viewBox="0 0 24 24"><path d="m12 2.6 2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.5 6.2 20.55l1.1-6.5-4.7-4.6 6.5-.95L12 2.6z" fill="#FBBF24"/></svg>
-              <b>4.9</b> <span class="muted">[45+ reviews]</span>
+              <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.5 6.2 20.55l1.1-6.5-4.7-4.6 6.5-.95L12 2.6z" fill="#FBBF24"/></svg>
+              <b>4.9</b> <span class="muted" data-i18n="doctor.rate">380+ patient reviews</span>
             </p>
-            <p class="doc-copy" data-anim="rise">Join hundreds of patients achieving<br>healthier, brighter smiles through<br>expert dental care and</p>
-            <a class="btn-teal" href="#contact" data-anim="rise">
-              <span>Book Appointment</span>
-              <i class="ic-circle white">
+            <p class="doc-copy" data-anim="rise" data-i18n="doctor.copy">15 years of practice in Anna Nagar. Trained in single-sitting root canals and full-mouth implants. Speaks English and Tamil.</p>
+            <a class="btn-teal" href="#contact" data-anim="rise" data-i18n="doctor.cta">
+              <span>Book with Dr Priya</span>
+              <i class="ic-circle white" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </i>
             </a>
           </div>
         </div>
 
-        <!-- right : room photo + floating stat card -->
         <div class="feat-right" data-anim="rise">
-          <div class="room ph" data-ph="room"></div>
+          <div class="room ph" data-ph="room" role="img" aria-label="Dentora treatment room"></div>
           <div class="stat-card">
             <div class="sc-top">
               <div class="sc-cell">
-                <p class="sc-k">Recommended<br>Checkups per Year</p>
-                <p class="sc-v"><b>2</b> <span>Visits</span></p>
+                <p class="sc-k" data-i18n="doctor.sc.k1">Same-day<br>appointments</p>
+                <p class="sc-v"><b>90%</b> <span data-i18n="doctor.sc.v1">of visits</span></p>
               </div>
               <div class="sc-div"></div>
               <div class="sc-cell sc-right">
-                <p class="sc-k">Average<br>Treatment Time</p>
-                <p class="sc-v"><b>40</b> <span>Mins</span></p>
+                <p class="sc-k" data-i18n="doctor.sc.k2">Cashless with</p>
+                <p class="sc-v"><b>12+</b> <span data-i18n="doctor.sc.v2">insurers</span></p>
               </div>
             </div>
             <div class="sc-line"></div>
             <div class="sc-bot">
-              <p class="sc-k2">Today's Appointment Progress</p>
+              <p class="sc-k2" data-i18n="doctor.sc.k3">Sunday appointments this week</p>
               <p class="sc-pct">60%</p>
             </div>
-            <div class="sc-bars" id="scBars"></div>
+            <div class="sc-bars" id="scBars" aria-hidden="true"></div>
           </div>
         </div>
       </div>
@@ -213,7 +443,7 @@
   <!-- ================= WHY CHOOSE ================= -->
   <section class="why">
     <div class="wrap why-head">
-      <h2 class="h2" data-anim="rise">Why Choose<br>Precision Dental?</h2>
+      <h2 class="h2" data-anim="rise" data-i18n="why.h2">Why Chennai families<br>choose Dentora</h2>
       <div class="arrows" data-anim="rise">
         <button class="arw arw-ghost" id="whyPrev" aria-label="Previous">
           <svg viewBox="0 0 24 24" fill="none"><path d="M19 12H6M11 5.5 5.5 12 11 18.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -227,44 +457,108 @@
     <div class="why-rail" id="whyRail">
       <div class="why-track" id="whyTrack">
         <article class="wcard wcard-white">
-          <h3>Complete Oral<br>Care Solutions</h3>
-          <div class="wcard-img ph" data-ph="model"></div>
+          <h3 data-i18n="why.c1.h">Written treatment plans,<br>every single time</h3>
+          <div class="wcard-img ph" data-ph="model" role="img" aria-label="Preventive care essentials"></div>
         </article>
 
         <article class="wcard wcard-teal">
           <div class="wc-top">
             <span class="avstack">
-              <i class="ph" data-ph="a1"></i><i class="ph" data-ph="a2"></i><i class="ph" data-ph="a3"></i>
+              <i class="ph" data-ph="a1" aria-hidden="true"></i><i class="ph" data-ph="a2" aria-hidden="true"></i><i class="ph" data-ph="a3" aria-hidden="true"></i>
             </span>
-            <span class="wc-join">3.5K+ join the smiles</span>
+            <span class="wc-join" data-i18n="why.c2.join">3,500+ kids treated</span>
           </div>
           <div class="wc-bottom">
             <span class="chip">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M7 4h10v3a5 5 0 0 1-10 0V4z" fill="currentColor"/><path d="M17 5h2.2a2.8 2.8 0 0 1-2.8 4M7 5H4.8A2.8 2.8 0 0 0 7.6 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12 12v4M9 20h6M10.5 16h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-              Rewards
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 10a4 4 0 1 1 8 0v4a4 4 0 0 1-8 0v-4z" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span data-i18n="why.c2.chip">Kids' Corner</span>
             </span>
-            <p class="wc-copy"><em>Maintain your preventive care streak and</em> earn exclusive whitening and cosmetic rewards.</p>
+            <p class="wc-copy" data-i18n="why.c2.copy"><em>A dedicated kids' room with toys, colouring books,</em> and dentists trained to work with children who've never sat in a dental chair before.</p>
           </div>
         </article>
 
         <article class="wcard wcard-photo">
-          <div class="wcard-img ph" data-ph="patient"></div>
+          <div class="wcard-img ph" data-ph="patient" role="img" aria-label="A relaxed patient at Dentora"></div>
         </article>
 
         <article class="wcard wcard-white wcard-stat">
-          <h3 class="wc-big">98<span>%</span></h3>
-          <p class="wc-sub">Reliable Oral Health<br>Diagnostics</p>
+          <h3 class="wc-big">12<span>+</span></h3>
+          <p class="wc-sub" data-i18n="why.c4.sub">Insurers accepted, fully cashless<br>including Star, ICICI Lombard, HDFC Ergo</p>
           <div class="wc-bars">
-            <div class="wb"><span style="height:52%"></span><em>Mar</em></div>
-            <div class="wb"><span class="wb-hi" style="height:78%"></span><em>Apr</em></div>
-            <div class="wb"><span style="height:62%"></span><em>May</em></div>
+            <div class="wb"><span style="height:52%"></span><em>2022</em></div>
+            <div class="wb"><span class="wb-hi" style="height:78%"></span><em>2024</em></div>
+            <div class="wb"><span style="height:100%"></span><em>2026</em></div>
           </div>
         </article>
 
         <article class="wcard wcard-white">
-          <h3>Gentle Modern<br>Treatment Rooms</h3>
-          <div class="wcard-img ph" data-ph="room2"></div>
+          <h3 data-i18n="why.c5.h">Open Sundays,<br>till 9 pm weekdays</h3>
+          <div class="wcard-img ph" data-ph="room2" role="img" aria-label="Dentora treatment room"></div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRICING + INSURANCE (NEW) ================= -->
+  <section class="pricing" id="pricing">
+    <div class="wrap">
+      <div class="pricing-head">
+        <span class="badge" data-anim="rise" data-i18n="pricing.badge">Pricing &amp; Insurance</span>
+        <h2 class="h2" data-anim="rise" data-i18n="pricing.h2">Honest starting prices.<br>No surprises at the counter.</h2>
+        <p class="lede" data-anim="rise" data-i18n="pricing.lede">Your written treatment plan lists every item and every rupee before we begin. If insurance covers you, we handle the paperwork — you don't pay upfront.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- FIXME: replace every price with real starting price from the clinic price list -->
+        <div class="price-card" data-anim="rise">
+          <p class="price-name" data-i18n="price.consult.n">First consultation</p>
+          <p class="price-amt"><span class="price-cur">₹</span>0</p>
+          <p class="price-note" data-i18n="price.consult.note">Includes exam &amp; treatment plan</p>
+        </div>
+        <div class="price-card" data-anim="rise">
+          <p class="price-name" data-i18n="price.xray.n">Digital X-ray</p>
+          <p class="price-amt"><span class="price-cur">₹</span>300</p>
+          <p class="price-note" data-i18n="price.xray.note">Single tooth · IOPA</p>
+        </div>
+        <div class="price-card" data-anim="rise">
+          <p class="price-name" data-i18n="price.clean.n">Scaling &amp; polishing</p>
+          <p class="price-amt"><span class="price-cur">from ₹</span>800</p>
+          <p class="price-note" data-i18n="price.clean.note">Both jaws, one visit</p>
+        </div>
+        <div class="price-card" data-anim="rise">
+          <p class="price-name" data-i18n="price.filling.n">Composite filling</p>
+          <p class="price-amt"><span class="price-cur">from ₹</span>1,200</p>
+          <p class="price-note" data-i18n="price.filling.note">Tooth-coloured, per surface</p>
+        </div>
+        <div class="price-card" data-anim="rise">
+          <p class="price-name" data-i18n="price.rct.n">Root canal</p>
+          <p class="price-amt"><span class="price-cur">from ₹</span>4,500</p>
+          <p class="price-note" data-i18n="price.rct.note">Single visit · anterior tooth</p>
+        </div>
+        <div class="price-card" data-anim="rise">
+          <p class="price-name" data-i18n="price.crown.n">Zirconia crown</p>
+          <p class="price-amt"><span class="price-cur">from ₹</span>9,500</p>
+          <p class="price-note" data-i18n="price.crown.note">Metal-free · lifetime look</p>
+        </div>
+      </div>
+
+      <div class="insurance">
+        <p class="insurance-label" data-anim="rise" data-i18n="pricing.insurance.label">Cashless with</p>
+        <ul class="insurance-list" data-anim="rise">
+          <!-- FIXME: replace with real partner insurance logos + names -->
+          <li>Star Health</li>
+          <li>ICICI Lombard</li>
+          <li>HDFC Ergo</li>
+          <li>Bajaj Allianz</li>
+          <li>Niva Bupa</li>
+          <li>Care Health</li>
+          <li>ManipalCigna</li>
+          <li>Aditya Birla</li>
+          <li class="ins-more" data-i18n="pricing.insurance.more">+ 4 more</li>
+        </ul>
+        <p class="emi-line" data-anim="rise" data-i18n="pricing.emi">
+          No cover? <b>3, 6 or 12-month EMI</b> available on treatments above ₹15,000 via Bajaj Finserv &amp; ZestMoney.
+        </p>
       </div>
     </div>
   </section>
@@ -274,25 +568,26 @@
     <div class="wrap">
       <div class="testi-grid">
         <div class="testi-left">
-          <span class="badge" data-anim="rise">Testimonial</span>
-          <div class="testi-face ph" data-ph="man2" data-anim="rise"></div>
-          <div class="testi-meta" data-anim="rise"><span>Happy Patients</span><span>2026</span></div>
+          <span class="badge" data-anim="rise" data-i18n="testi.badge">Reviews</span>
+          <div class="testi-face ph" data-ph="man2" data-anim="rise" role="img" aria-label="Patient portrait"></div>
+          <div class="testi-meta" data-anim="rise"><span data-i18n="testi.meta.left">Anna Nagar patient</span><span data-i18n="testi.meta.right">2024</span></div>
         </div>
 
         <div class="testi-mid">
-          <span class="qmark">&ldquo;</span>
-          <blockquote class="reveal-text testi-quote" data-reveal>We deliver personalized dental treatments modern technology and gentle care ensuring healthy confident smiles for every patient. healthy confident smiles for every patient.</blockquote>
-          <p class="testi-name" data-anim="rise">Savannah Nguyen</p>
-          <p class="testi-role" data-anim="rise">Medical Assistant</p>
+          <span class="qmark" aria-hidden="true">&ldquo;</span>
+          <!-- FIXME: this is the default seed testimonial; script.js data array holds all three -->
+          <blockquote class="reveal-text testi-quote" data-reveal data-i18n="testi.q1.quote">Took my seven-year-old for her first cleaning terrified she would cry. The kids' corner and the way Dr Priya spoke to her put us both at ease. Painless start to finish — and the written treatment plan meant zero surprises at the counter.</blockquote>
+          <p class="testi-name" data-anim="rise" data-i18n="testi.q1.name">Aparna R.</p>
+          <p class="testi-role" data-anim="rise" data-i18n="testi.q1.role">Kilpauk · kids' checkup &amp; cleaning · 2024</p>
         </div>
 
         <div class="testi-right">
-          <div class="testi-face2 ph" data-ph="woman3" data-anim="rise"></div>
+          <div class="testi-face2 ph" data-ph="woman3" data-anim="rise" role="img" aria-label="Patient portrait"></div>
           <div class="arrows testi-arrows" data-anim="rise">
-            <button class="arw arw-ghost" id="tPrev" aria-label="Previous">
+            <button class="arw arw-ghost" id="tPrev" aria-label="Previous review">
               <svg viewBox="0 0 24 24" fill="none"><path d="M19 12H6M11 5.5 5.5 12 11 18.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
-            <button class="arw arw-teal" id="tNext" aria-label="Next">
+            <button class="arw arw-teal" id="tNext" aria-label="Next review">
               <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 5.5 18.5 12 13 18.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
           </div>
@@ -305,61 +600,61 @@
   <section class="insights">
     <div class="wrap">
       <div class="ins-head">
-        <span class="badge" data-anim="rise">Our Insights</span>
-        <h2 class="h2 ins-title" data-anim="rise">Advanced Dental Care Ensures<br>Precision Comfort And Long<br>Lasting Healthy Smiles.</h2>
+        <span class="badge" data-anim="rise" data-i18n="insights.badge">From Our Blog</span>
+        <h2 class="h2 ins-title" data-anim="rise" data-i18n="insights.h2">Straight answers to the<br>questions Chennai patients<br>actually ask us.</h2>
       </div>
 
       <div class="ins-grid">
         <article class="post" data-anim="rise">
-          <div class="post-img ph" data-ph="post1"><span class="post-chip">Dental Health</span></div>
+          <div class="post-img ph" data-ph="post1" role="img" aria-label="Root canal cost article thumbnail"><span class="post-chip" data-i18n="insights.p1.chip">Costs &amp; Insurance</span></div>
           <div class="post-body">
             <div class="post-meta">
-              <span class="pm-left"><i class="pm-av ph" data-ph="a4"></i><span><b>Sarah Johnson</b><em>10 Min read</em></span></span>
-              <span class="pm-date">• March 12, 2026</span>
+              <span class="pm-left"><i class="pm-av ph" data-ph="a4" aria-hidden="true"></i><span><b data-i18n="insights.p1.author">Dr Priya Ramesh</b><em data-i18n="insights.p1.read">5 min read</em></span></span>
+              <span class="pm-date" data-i18n="insights.p1.date">· 12 Mar 2026</span>
             </div>
-            <h3 class="post-title">Professional Cleaning vs. Regular Brushing</h3>
-            <a class="learn" href="#">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M4 7v5a3 3 0 0 0 3 3h12M15 11l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Learn More
+            <h3 class="post-title" data-i18n="insights.p1.title">How much does a root canal cost in Chennai in 2026?</h3>
+            <a class="learn" href="#" data-i18n="insights.p1.cta">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7v5a3 3 0 0 0 3 3h12M15 11l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Read the guide
             </a>
           </div>
         </article>
 
         <article class="post" data-anim="rise">
-          <div class="post-img ph" data-ph="post2"><span class="post-chip">Dental Health</span></div>
+          <div class="post-img ph" data-ph="post2" role="img" aria-label="Signs to see a dentist thumbnail"><span class="post-chip" data-i18n="insights.p2.chip">When to visit</span></div>
           <div class="post-body">
             <div class="post-meta">
-              <span class="pm-left"><i class="pm-av ph" data-ph="a5"></i><span><b>Nataly Birch</b><em>10 Min read</em></span></span>
-              <span class="pm-date">• March 12, 2026</span>
+              <span class="pm-left"><i class="pm-av ph" data-ph="a5" aria-hidden="true"></i><span><b data-i18n="insights.p2.author">Dr Arjun Menon</b><em data-i18n="insights.p2.read">4 min read</em></span></span>
+              <span class="pm-date" data-i18n="insights.p2.date">· 4 Apr 2026</span>
             </div>
-            <h3 class="post-title">Important signs that indicate it’s time to visit dentist</h3>
-            <a class="learn" href="#">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M4 7v5a3 3 0 0 0 3 3h12M15 11l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Learn More
+            <h3 class="post-title" data-i18n="insights.p2.title">Six signs it's time to see a dentist — not a pharmacist.</h3>
+            <a class="learn" href="#" data-i18n="insights.p2.cta">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7v5a3 3 0 0 0 3 3h12M15 11l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Read the guide
             </a>
           </div>
         </article>
 
         <article class="post" data-anim="rise">
-          <div class="post-img ph" data-ph="post3"><span class="post-chip">Dental Health</span></div>
+          <div class="post-img ph" data-ph="post3" role="img" aria-label="Kids first dentist visit thumbnail"><span class="post-chip" data-i18n="insights.p3.chip">Kids' Dentistry</span></div>
           <div class="post-body">
             <div class="post-meta">
-              <span class="pm-left"><i class="pm-av ph" data-ph="a6"></i><span><b>Cody Fisher</b><em>6 Min read</em></span></span>
-              <span class="pm-date">• March 12, 2026</span>
+              <span class="pm-left"><i class="pm-av ph" data-ph="a6" aria-hidden="true"></i><span><b data-i18n="insights.p3.author">Dr Priya Ramesh</b><em data-i18n="insights.p3.read">6 min read</em></span></span>
+              <span class="pm-date" data-i18n="insights.p3.date">· 18 Jun 2026</span>
             </div>
-            <h3 class="post-title">Professional Cleaning vs. Regular Brushing</h3>
-            <a class="learn" href="#">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M4 7v5a3 3 0 0 0 3 3h12M15 11l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Learn More
+            <h3 class="post-title" data-i18n="insights.p3.title">Your child's first dentist visit — a Chennai parent's guide.</h3>
+            <a class="learn" href="#" data-i18n="insights.p3.cta">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7v5a3 3 0 0 0 3 3h12M15 11l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Read the guide
             </a>
           </div>
         </article>
       </div>
 
       <div class="ins-cta" data-anim="rise">
-        <a class="btn-teal" href="#">
-          <span>Read More Blog</span>
-          <i class="ic-circle white">
+        <a class="btn-teal" href="#" data-i18n="insights.cta">
+          <span>Browse all articles</span>
+          <i class="ic-circle white" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </i>
         </a>
@@ -367,17 +662,129 @@
     </div>
   </section>
 
+  <!-- ================= LOCATION TEASER (NEW) ================= -->
+  <section class="location" id="location">
+    <div class="wrap loc-grid">
+      <div class="loc-left">
+        <span class="badge" data-anim="rise" data-i18n="loc.badge">Find Us</span>
+        <h2 class="h2" data-anim="rise" data-i18n="loc.h2">5 minutes from<br>Anna Nagar East Metro</h2>
+        <!-- FIXME: replace address, timings, phone, WhatsApp with real values -->
+        <address class="loc-address" data-anim="rise">
+          <p data-i18n="loc.addr.line1"><b>Dentora Dental Clinic</b></p>
+          <p data-i18n="loc.addr.line2">No. 42, 2nd Avenue, Block AA,</p>
+          <p data-i18n="loc.addr.line3">Anna Nagar, Chennai — 600 040</p>
+          <p data-i18n="loc.addr.line4">Tamil Nadu, India</p>
+        </address>
+        <ul class="loc-meta" data-anim="rise">
+          <li><b data-i18n="loc.meta.hrs">Mon–Sat</b><span>9 am – 9 pm</span></li>
+          <li><b>Sunday</b><span>9 am – 2 pm</span></li>
+          <li><b data-i18n="loc.meta.parking">Parking</b><span data-i18n="loc.meta.parking.v">Free · 8 cars, 20 bikes</span></li>
+          <li><b data-i18n="loc.meta.metro">Metro</b><span data-i18n="loc.meta.metro.v">Anna Nagar East · 5 min walk</span></li>
+        </ul>
+        <a class="btn-teal" href="https://maps.google.com/?cid=00000000000000000" data-anim="rise" data-i18n="loc.cta">
+          <span>Get directions on Google Maps</span>
+          <i class="ic-circle white" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </i>
+        </a>
+      </div>
+      <div class="loc-right" data-anim="rise">
+        <!-- FIXME: replace with real embedded Google Map iframe once GBP listing is confirmed -->
+        <div class="map-placeholder" role="img" aria-label="Map placeholder for Dentora clinic location in Anna Nagar">
+          <div class="map-inner">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg>
+            <p data-i18n="loc.map.placeholder">Anna Nagar · Block AA</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT TRIO (NEW) ================= -->
+  <section class="contact-trio" id="contact">
+    <div class="wrap">
+      <div class="ct-head">
+        <span class="badge" data-anim="rise" data-i18n="ct.badge">Book Your Visit</span>
+        <h2 class="h2" data-anim="rise" data-i18n="ct.h2">Three ways to reach us —<br>whichever feels easiest.</h2>
+        <p class="lede" data-anim="rise" data-i18n="ct.lede">Same‑day appointments almost always available. Reply within 15 minutes during clinic hours.</p>
+      </div>
+
+      <div class="ct-grid">
+        <!-- FIXME: replace phone number in both the tel: link and the visible label -->
+        <a class="ct-card ct-call" href="tel:+914426260000" data-anim="rise">
+          <span class="ct-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.6 5.4c.3-1 1.2-1.7 2.3-1.7h1.6c.9 0 1.7.6 2 1.4l.9 2.6c.2.7 0 1.5-.6 2L9.7 10.9a11.4 11.4 0 0 0 3.4 3.4l1.2-1.1c.5-.5 1.3-.7 2-.5l2.6.9c.8.3 1.4 1.1 1.4 2v1.6c0 1.1-.7 2-1.7 2.3-8.4 2.3-16.3-5.6-14-14z"/></svg>
+          </span>
+          <h3 data-i18n="ct.call.h">Call the clinic</h3>
+          <!-- FIXME: replace phone -->
+          <p class="ct-value">+91 44 2626 0000</p>
+          <p class="ct-note" data-i18n="ct.call.note">Mon–Sat 9 am – 9 pm · Sun 9 am – 2 pm</p>
+        </a>
+
+        <!-- FIXME: replace phone in wa.me/ URL -->
+        <a class="ct-card ct-wa" href="https://wa.me/914426260000?text=Hi%20Dentora%2C%20I%27d%20like%20to%20book%20an%20appointment." data-anim="rise">
+          <span class="ct-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.8-.9-2.1-1-.28-.1-.5-.15-.7.15-.2.3-.75.9-.9 1.1-.18.2-.35.2-.65.05a8.5 8.5 0 0 1-2.5-1.55 9.5 9.5 0 0 1-1.75-2.15c-.2-.35 0-.5.15-.65.15-.15.3-.35.5-.55.15-.2.2-.3.3-.5.1-.2.05-.4-.02-.55-.07-.15-.7-1.65-.95-2.25-.25-.6-.5-.5-.7-.5h-.6c-.2 0-.55.07-.85.4-.3.32-1.1 1.08-1.1 2.63 0 1.55 1.15 3.05 1.3 3.25.15.2 2.25 3.45 5.5 4.85 3.25 1.4 3.25.93 3.85.88.6-.05 1.85-.75 2.1-1.5.28-.75.28-1.4.2-1.5-.08-.1-.28-.15-.58-.3zM12 22a10 10 0 0 1-5.05-1.37L2 22l1.42-4.85A10 10 0 1 1 12 22z"/></svg>
+          </span>
+          <h3 data-i18n="ct.wa.h">WhatsApp us</h3>
+          <p class="ct-value">+91 44 2626 0000</p>
+          <p class="ct-note" data-i18n="ct.wa.note">Reply within 15 minutes during clinic hours</p>
+        </a>
+
+        <form class="ct-card ct-form" data-anim="rise" onsubmit="return false" aria-label="Quick booking form">
+          <span class="ct-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M8 10h8M8 14h8M8 18h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          <h3 data-i18n="ct.form.h">Book online</h3>
+          <label class="sr-only" for="ct-name" data-i18n="ct.form.name.label">Full name</label>
+          <input id="ct-name" name="name" type="text" placeholder="Full name" required data-i18n-placeholder="ct.form.name">
+          <label class="sr-only" for="ct-phone" data-i18n="ct.form.phone.label">Phone number</label>
+          <input id="ct-phone" name="phone" type="tel" inputmode="tel" placeholder="Phone number" pattern="[0-9+\-\s]{7,}" required data-i18n-placeholder="ct.form.phone">
+          <label class="sr-only" for="ct-service" data-i18n="ct.form.service.label">Service needed</label>
+          <select id="ct-service" name="service" required>
+            <option value="" disabled selected data-i18n="ct.form.service">What do you need?</option>
+            <option value="checkup" data-i18n="ct.form.opt.checkup">Dental checkup</option>
+            <option value="cleaning" data-i18n="ct.form.opt.cleaning">Teeth cleaning</option>
+            <option value="rct" data-i18n="ct.form.opt.rct">Root canal</option>
+            <option value="kids" data-i18n="ct.form.opt.kids">Kids' dentistry</option>
+            <option value="aligners" data-i18n="ct.form.opt.aligners">Invisible aligners</option>
+            <option value="implants" data-i18n="ct.form.opt.implants">Dental implants</option>
+            <option value="other" data-i18n="ct.form.opt.other">Something else</option>
+          </select>
+          <button type="submit" class="ct-submit" data-i18n="ct.form.submit">
+            Request a callback
+          </button>
+          <p class="ct-note" data-i18n="ct.form.note">We'll call you back within 2 hours.</p>
+        </form>
+      </div>
+
+      <p class="ct-emergency" data-anim="rise" data-i18n="ct.emergency">
+        <b>Dental emergency?</b> Call our on-call dentist any time before 10 pm — <a href="tel:+914426260000">+91 44 2626 0000</a>.<!-- FIXME: phone -->
+      </p>
+    </div>
+  </section>
+
   <!-- ================= FOOTER ================= -->
-  <footer class="foot" id="contact">
+  <footer class="foot">
     <div class="wrap">
       <div class="foot-top">
-        <h2 class="h2" data-anim="rise">Your Smile Matters<br>Connect With Us Today</h2>
+        <div class="foot-brand">
+          <h2 class="h2" data-anim="rise" data-i18n="foot.h2">Your smile is welcome<br>in Anna Nagar.</h2>
+          <!-- FIXME: real NAP block for the clinic -->
+          <address class="foot-nap" data-anim="rise">
+            <p><b>Dentora Dental Clinic</b></p>
+            <p>No. 42, 2nd Avenue, Block AA,</p>
+            <p>Anna Nagar, Chennai — 600 040</p>
+            <p><a href="tel:+914426260000">+91 44 2626 0000</a> · <a href="mailto:hello@dentora.in">hello@dentora.in</a></p>
+            <p data-i18n="foot.nap.hrs">Mon–Sat 9 am – 9 pm · Sun 9 am – 2 pm</p>
+          </address>
+        </div>
         <div class="foot-news">
-          <p data-anim="rise">Join our newsletter to receive the latest oral health<br>tips special offers and clinic updates.</p>
-          <form class="news-form" data-anim="rise" onsubmit="return false">
-            <svg class="nf-ic" viewBox="0 0 24 24" fill="none"><rect x="3" y="5.5" width="18" height="13" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="m4 8 7.1 4.6a1.7 1.7 0 0 0 1.8 0L20 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            <input type="email" placeholder="Your Email Address" aria-label="Your Email Address">
-            <button type="submit">Subscribe</button>
+          <p data-anim="rise" data-i18n="foot.news.copy">Prefer email? Get monthly oral‑health tips and Anna Nagar clinic updates — no spam.</p>
+          <form class="news-form" data-anim="rise" onsubmit="return false" aria-label="Newsletter signup">
+            <svg class="nf-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="m4 8 7.1 4.6a1.7 1.7 0 0 0 1.8 0L20 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <input type="email" placeholder="Your email address" aria-label="Your email address" data-i18n-placeholder="foot.news.input">
+            <button type="submit" data-i18n="foot.news.submit">Subscribe</button>
           </form>
         </div>
       </div>
@@ -386,25 +793,33 @@
 
       <div class="foot-cols">
         <div class="fcol">
-          <h4>COMPANY</h4>
-          <a href="#home">Home</a><a href="#services">Services</a><a href="#about">About Us</a><a href="#">Dentist</a>
+          <h4 data-i18n="foot.col.clinic">CLINIC</h4>
+          <a href="#home" data-i18n="foot.link.home">Home</a>
+          <a href="#services" data-i18n="foot.link.services">Services</a>
+          <a href="#doctor" data-i18n="foot.link.doctor">Our Dentist</a>
+          <a href="#testimonial" data-i18n="foot.link.reviews">Patient Reviews</a>
         </div>
         <div class="fcol">
-          <h4>RESOURCES</h4>
-          <a href="#contact">Contact Us</a><a href="#">Blog</a><a href="#">Faq</a><a href="#">404 Error</a>
+          <h4 data-i18n="foot.col.patients">FOR PATIENTS</h4>
+          <a href="#pricing" data-i18n="foot.link.pricing">Pricing &amp; Insurance</a>
+          <a href="#location" data-i18n="foot.link.location">Location &amp; Timings</a>
+          <a href="#contact" data-i18n="foot.link.book">Book Appointment</a>
+          <a href="#" data-i18n="foot.link.faq">FAQ</a>
         </div>
         <div class="fcol">
-          <h4>LEGAL</h4>
-          <a href="#">Privacy Policy</a><a href="#">Terms and Conditions</a><a href="#">License</a><a href="#">Instruction</a>
+          <h4 data-i18n="foot.col.legal">LEGAL</h4>
+          <a href="#" data-i18n="foot.link.privacy">Privacy Policy</a>
+          <a href="#" data-i18n="foot.link.terms">Terms of Service</a>
+          <a href="#" data-i18n="foot.link.cancel">Cancellation Policy</a>
+          <a href="#" data-i18n="foot.link.consent">Consent Forms</a>
         </div>
         <div class="fcol fcol-wide">
-          <h4>WE&rsquo;D LOVE TO HELP YOU WITH EASE</h4>
-          <a class="fmail" href="mailto:hellodentora@gmail.com">hellodentora@gmail.com</a>
-          <p class="ffollow">Follow Us</p>
+          <h4 data-i18n="foot.col.help">TALK TO SOMEONE</h4>
+          <a class="fmail" href="mailto:hello@dentora.in">hello@dentora.in</a><!-- FIXME: email -->
+          <p class="ffollow" data-i18n="foot.follow">Follow Dentora</p>
           <div class="socials">
             <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.5l.4-2.9h-2.9V8.8c0-.85.24-1.42 1.45-1.42h1.55V4.78c-.27-.04-1.2-.12-2.28-.12-2.25 0-3.79 1.37-3.79 3.9v2.14H8v2.9h2.43V21h3.07z" fill="currentColor"/></svg></a>
             <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.7" stroke="currentColor" stroke-width="1.7"/><circle cx="16.9" cy="7.1" r="1.1" fill="currentColor"/></svg></a>
-            <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M17.2 3.8h2.9l-6.35 7.26L21.3 20.2h-5.8l-4.1-5.36-4.68 5.36H3.8l6.8-7.77L3.2 3.8h5.95l3.7 4.9 4.35-4.9zm-1.02 14.65h1.6L8.1 5.45H6.38l9.8 13z" fill="currentColor"/></svg></a>
             <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M21.4 8.2a2.5 2.5 0 0 0-1.75-1.77C18.1 6 12 6 12 6s-6.1 0-7.65.43A2.5 2.5 0 0 0 2.6 8.2C2.2 9.76 2.2 12 2.2 12s0 2.24.4 3.8a2.5 2.5 0 0 0 1.75 1.77C5.9 18 12 18 12 18s6.1 0 7.65-.43a2.5 2.5 0 0 0 1.75-1.77c.4-1.56.4-3.8.4-3.8s0-2.24-.4-3.8zM10.1 14.95v-5.9L15.2 12l-5.1 2.95z" fill="currentColor"/></svg></a>
           </div>
         </div>
@@ -413,15 +828,21 @@
       <div class="wordmark" aria-hidden="true">Dentora</div>
 
       <div class="foot-bar">
-        <span>©2026 All Rights Reserved</span>
-        <span>Terms &amp; Conditions</span>
-        <span>Privacy &amp; Policy</span>
+        <span data-i18n="foot.bar.copy">© 2026 Dentora Dental Clinic · Anna Nagar, Chennai</span>
+        <span data-i18n="foot.bar.mid">Made with care in Chennai</span>
+        <span><a href="#" data-i18n="foot.bar.sitemap">Sitemap</a></span>
       </div>
     </div>
   </footer>
 
 </div><!-- /.site -->
 </div><!-- /.shell -->
+
+<!-- ================= FLOATING WHATSAPP BUBBLE ================= -->
+<!-- FIXME: replace phone in wa.me/ URL -->
+<a class="wa-bubble" href="https://wa.me/914426260000?text=Hi%20Dentora%2C%20I%27d%20like%20to%20book%20an%20appointment." aria-label="Chat with Dentora on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.8-.9-2.1-1-.28-.1-.5-.15-.7.15-.2.3-.75.9-.9 1.1-.18.2-.35.2-.65.05a8.5 8.5 0 0 1-2.5-1.55 9.5 9.5 0 0 1-1.75-2.15c-.2-.35 0-.5.15-.65.15-.15.3-.35.5-.55.15-.2.2-.3.3-.5.1-.2.05-.4-.02-.55-.07-.15-.7-1.65-.95-2.25-.25-.6-.5-.5-.7-.5h-.6c-.2 0-.55.07-.85.4-.3.32-1.1 1.08-1.1 2.63 0 1.55 1.15 3.05 1.3 3.25.15.2 2.25 3.45 5.5 4.85 3.25 1.4 3.25.93 3.85.88.6-.05 1.85-.75 2.1-1.5.28-.75.28-1.4.2-1.5-.08-.1-.28-.15-.58-.3zM12 22a10 10 0 0 1-5.05-1.37L2 22l1.42-4.85A10 10 0 1 1 12 22z"/></svg>
+</a>
 
 <script src="script.js"></script>
 </body>
