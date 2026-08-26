@@ -356,8 +356,12 @@
     });
   });
 
+  // Scrollspy for the homepage where nav pills are #anchors. Skip when hrefs are page URLs
+  // (internal pages already set .is-active in the HTML).
   (function navSpy() {
-    const links = Array.prototype.slice.call(document.querySelectorAll('.npill'));
+    const links = Array.prototype.slice.call(document.querySelectorAll('.npill'))
+      .filter(function (l) { return (l.getAttribute('href') || '').startsWith('#'); });
+    if (!links.length) return;
     const targets = links.map(function (l) { return document.querySelector(l.getAttribute('href')); });
     function spy() {
       let best = 0;
@@ -394,4 +398,71 @@
     });
   });
   paintReveals();
+
+  /* ---------------------------------------------------------
+     11. APPOINTMENT MULTI-STEP FORM (appointment.html)
+     --------------------------------------------------------- */
+  (function apptForm() {
+    const form = document.getElementById('apptForm');
+    if (!form) return;
+    const steps = form.querySelectorAll('.appt-step');
+    const progress = form.parentElement.querySelector('.appt-progress');
+    const thanks = document.getElementById('apptThanks');
+
+    function show(n) {
+      steps.forEach(function (s) { s.classList.toggle('is-active', +s.dataset.step === n); });
+      if (progress) {
+        progress.querySelectorAll('li').forEach(function (li) {
+          const step = +li.dataset.step;
+          li.classList.toggle('is-active', step === n);
+          li.classList.toggle('is-done', step < n);
+        });
+      }
+      window.scrollTo({ top: form.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
+    }
+
+    form.querySelectorAll('[data-next]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const currentStep = btn.closest('.appt-step');
+        const required = currentStep.querySelectorAll('[required]');
+        for (const r of required) {
+          if (!r.checkValidity()) { r.reportValidity(); return; }
+        }
+        show(+btn.dataset.next);
+      });
+    });
+    form.querySelectorAll('[data-prev]').forEach(function (btn) {
+      btn.addEventListener('click', function () { show(+btn.dataset.prev); });
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (thanks) {
+        steps.forEach(function (s) { s.style.display = 'none'; });
+        if (progress) progress.style.display = 'none';
+        thanks.hidden = false;
+      }
+    });
+  })();
+
+  /* ---------------------------------------------------------
+     12. CATEGORY SUBNAV — active pill on scroll (services / faq)
+     --------------------------------------------------------- */
+  (function catnav() {
+    const nav = document.querySelector('.catnav-inner');
+    if (!nav) return;
+    const pills = Array.prototype.slice.call(nav.querySelectorAll('.catpill'));
+    const targets = pills.map(function (p) { return document.querySelector(p.getAttribute('href')); });
+    function spy() {
+      let best = 0;
+      targets.forEach(function (t, i) {
+        if (!t) return;
+        const r = t.getBoundingClientRect();
+        if (r.top <= window.innerHeight * 0.35) best = i;
+      });
+      pills.forEach(function (p, i) { p.classList.toggle('is-active', i === best); });
+    }
+    window.addEventListener('scroll', spy, { passive: true });
+    spy();
+  })();
 })();

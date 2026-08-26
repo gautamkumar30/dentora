@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  Dentora — Doctors page
+  Phase 2 · content-strategy-v1
+  Every doctor bio is a fictional placeholder. FIXME markers below.
+  ============================================================
+-->
+<html lang="en-IN" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Meet Our Dentists in Anna Nagar, Chennai | Dentora</title>
+<meta name="description" content="Meet Dr Priya Ramesh (BDS · MDS Prosthodontics) and the Dentora team. 15+ years of family dental care in Anna Nagar. Book directly with your dentist."><!-- FIXME: doctor -->
+<link rel="canonical" href="https://www.dentora.in/doctors.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="Dentora Dental Clinic">
+<meta property="og:title" content="Meet Our Dentists — Dentora Anna Nagar">
+<meta property="og:description" content="Meet Dr Priya Ramesh and the Dentora team — 15 years of Anna Nagar family dental care.">
+<meta property="og:url" content="https://www.dentora.in/doctors.html">
+<meta property="og:image" content="https://www.dentora.in/og-cover.jpg">
+
+<link rel="alternate" hreflang="en-IN" href="https://www.dentora.in/doctors.html">
+<link rel="alternate" hreflang="ta-IN" href="https://www.dentora.in/ta/doctors.html">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<!-- Physician schema × 3 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Physician",
+      "@id": "https://www.dentora.in/doctors.html#priya",
+      "name": "Dr Priya Ramesh",
+      "medicalSpecialty": ["Dentistry","Prosthodontics"],
+      "url": "https://www.dentora.in/doctors.html#priya",
+      "worksFor": { "@id": "https://www.dentora.in/#clinic" },
+      "alumniOf": "Ragas Dental College, Chennai",
+      "yearsOfExperience": 15
+    },
+    {
+      "@type": "Physician",
+      "@id": "https://www.dentora.in/doctors.html#arjun",
+      "name": "Dr Arjun Menon",
+      "medicalSpecialty": ["PediatricDentistry"],
+      "url": "https://www.dentora.in/doctors.html#arjun",
+      "worksFor": { "@id": "https://www.dentora.in/#clinic" },
+      "alumniOf": "SRM Dental College, Chennai",
+      "yearsOfExperience": 8
+    },
+    {
+      "@type": "Physician",
+      "@id": "https://www.dentora.in/doctors.html#kavya",
+      "name": "Dr Kavya Iyer",
+      "medicalSpecialty": ["Orthodontics"],
+      "url": "https://www.dentora.in/doctors.html#kavya",
+      "worksFor": { "@id": "https://www.dentora.in/#clinic" },
+      "alumniOf": "Meenakshi Ammal Dental College, Chennai",
+      "yearsOfExperience": 6
+    }
+  ]
+}
+</script>
+</head>
+<body class="page">
+
+<header class="nav nav-solid">
+  <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.6c-1.5-1-3.2-1.3-4.7-.8C5.3 3.5 4.2 5.4 4.2 8c0 1.9.4 3.6.9 5.4.5 1.8.8 3.5 1 5.2.1 1.2.9 2 1.9 2 1 0 1.6-.7 1.8-1.9l.5-3c.2-1.1.8-1.7 1.7-1.7s1.5.6 1.7 1.7l.5 3c.2 1.2.8 1.9 1.8 1.9 1 0 1.8-.8 1.9-2 .2-1.7.5-3.4 1-5.2.5-1.8.9-3.5.9-5.4 0-2.6-1.1-4.5-3.1-5.2-1.5-.5-3.2-.2-4.7.8z" fill="currentColor"/></svg><span>Dentora</span></a>
+  <nav class="nav-pills" aria-label="Primary">
+    <a class="npill" href="index.html">Home</a>
+    <a class="npill" href="services.html">Services</a>
+    <a class="npill is-active" href="doctors.html">Doctors</a>
+    <a class="npill" href="pricing.html">Pricing</a>
+    <a class="npill" href="faq.html">FAQ</a>
+    <a class="npill" href="contact.html">Contact</a>
+  </nav>
+  <div class="nav-right">
+    <button class="lang-toggle" aria-label="Switch language"><span class="lang-en is-active">EN</span><span class="lang-sep">/</span><span class="lang-ta">தமிழ்</span></button>
+    <a class="btn-teal nav-cta" href="appointment.html">Book Appointment</a>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <span class="badge">Our Team</span>
+    <h1 class="page-h1">The dentists your family<br>will remember by name.</h1>
+    <p class="page-lede">Every new patient at Dentora is seen personally by Dr Priya on their first visit — no assistants running the consultation. All three of our dentists trained in Chennai and speak English and Tamil.</p>
+    <ul class="crumbs" aria-label="Breadcrumb"><li><a href="index.html">Home</a></li><li aria-current="page">Doctors</li></ul>
+  </div>
+</section>
+
+<!-- ================= DR PRIYA (Lead) ================= -->
+<section class="doc-page" id="priya">
+  <div class="wrap doc-grid">
+    <div class="doc-side">
+      <div class="doc-portrait ph" data-ph="doctor" role="img" aria-label="Dr Priya Ramesh portrait"></div>
+      <div class="doc-quick" data-anim="rise">
+        <p class="doc-role-tag">Lead Dentist &amp; Founder</p>
+        <ul>
+          <li><b>15 yrs</b> practice in Anna Nagar</li>
+          <li><b>4.9 ★</b> · 380+ Google reviews</li>
+          <li><b>EN · TA</b> languages</li>
+          <li><b>Mon–Fri</b> primary hours</li>
+        </ul>
+        <a class="btn-teal" href="appointment.html?doctor=priya">Book with Dr Priya <i class="ic-circle white" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+      </div>
+    </div>
+    <div class="doc-main">
+      <!-- FIXME: replace with real doctor name + credentials + biography -->
+      <h2 class="h2" data-anim="rise">Dr Priya Ramesh</h2>
+      <p class="doc-creds" data-anim="rise">BDS · MDS (Prosthodontics), Ragas Dental College</p>
+
+      <div class="doc-section" data-anim="rise">
+        <h3>Background</h3>
+        <p>Dr Priya founded Dentora in 2011 after eight years at a specialist implant clinic in Alwarpet. She wanted to build the kind of family dental practice her own parents had trusted growing up — one where the same dentist saw you across decades.</p>
+        <p>Since opening in Anna Nagar, she has treated over 20,000 patients — many of them families she now sees across three generations.</p>
+      </div>
+
+      <div class="doc-section" data-anim="rise">
+        <h3>Specialisations</h3>
+        <ul class="doc-list">
+          <li>Single-sitting root canal treatment</li>
+          <li>Full-mouth rehabilitation with implants</li>
+          <li>Zirconia and PFM crown work</li>
+          <li>Family preventive dentistry</li>
+        </ul>
+      </div>
+
+      <div class="doc-section" data-anim="rise">
+        <h3>Training &amp; Memberships</h3>
+        <ul class="doc-list">
+          <li>BDS (2006) — Ragas Dental College, Chennai</li>
+          <li>MDS in Prosthodontics (2010) — Ragas Dental College</li>
+          <li>Fellowship in Implantology (2014) — Nobel Biocare</li>
+          <li>Member — Indian Dental Association (IDA) · TN Dental Council #TN-DEN-12345</li>
+        </ul>
+      </div>
+
+      <div class="doc-section" data-anim="rise">
+        <h3>What patients say</h3>
+        <blockquote class="doc-quote">"Dr Priya spent 20 minutes just explaining the implant plan before she touched anything. That kind of patience is rare in Chennai dentistry."<cite>— Meera V., Anna Nagar · 2025</cite></blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DR ARJUN (Kids specialist) ================= -->
+<section class="doc-page doc-page-alt" id="arjun">
+  <div class="wrap doc-grid doc-grid-flip">
+    <div class="doc-side">
+      <div class="doc-portrait ph" data-ph="man1" role="img" aria-label="Dr Arjun Menon portrait"></div>
+      <div class="doc-quick" data-anim="rise">
+        <p class="doc-role-tag">Kids' Dentist</p>
+        <ul>
+          <li><b>8 yrs</b> paediatric practice</li>
+          <li><b>3,500+</b> kids treated at Dentora</li>
+          <li><b>EN · TA</b> languages</li>
+          <li><b>Tue–Sat</b> primary hours</li>
+        </ul>
+        <a class="btn-teal" href="appointment.html?doctor=arjun">Book with Dr Arjun <i class="ic-circle white" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+      </div>
+    </div>
+    <div class="doc-main">
+      <!-- FIXME: replace with real associate dentist details -->
+      <h2 class="h2" data-anim="rise">Dr Arjun Menon</h2>
+      <p class="doc-creds" data-anim="rise">BDS · MDS (Pedodontics &amp; Preventive Dentistry), SRM Dental College</p>
+
+      <div class="doc-section" data-anim="rise">
+        <h3>Background</h3>
+        <p>Dr Arjun trained specifically in paediatric dentistry after realising, as a general dentist, that half the anxious adults he treated had bad childhood experiences to unlearn. He believes a good first dentist visit is the best cavity prevention there is.</p>
+        <p>He has treated over 3,500 children at Dentora, ages 3 to 15, including many kids on the autism spectrum for whom he uses a slow-introduction protocol.</p>
+      </div>
+
+      <div class="doc-section" data-anim="rise">
+        <h3>Specialisations</h3>
+        <ul class="doc-list">
+          <li>First-visit kids' checkups (ages 3+)</li>
+          <li>Fluoride varnish &amp; pit-and-fissure sealants</li>
+          <li>Paediatric fillings with no-drill technique where possible</li>
+          <li>Sedation-free treatment for anxious kids</li>
+        </ul>
+      </div>
+
+      <div class="doc-section" data-anim="rise">
+        <h3>Training &amp; Memberships</h3>
+        <ul class="doc-list">
+          <li>BDS (2013) — SRM Dental College, Chennai</li>
+          <li>MDS in Pedodontics (2017) — SRM Dental College</li>
+          <li>Member — Indian Society of Pedodontics &amp; Preventive Dentistry</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DR KAVYA (Ortho) ================= -->
+<section class="doc-page" id="kavya">
+  <div class="wrap doc-grid">
+    <div class="doc-side">
+      <div class="doc-portrait ph" data-ph="woman1" role="img" aria-label="Dr Kavya Iyer portrait"></div>
+      <div class="doc-quick" data-anim="rise">
+        <p class="doc-role-tag">Orthodontist</p>
+        <ul>
+          <li><b>6 yrs</b> orthodontic practice</li>
+          <li><b>Invisalign</b> certified provider</li>
+          <li><b>EN · TA · HI</b> languages</li>
+          <li><b>Wed–Sun</b> primary hours</li>
+        </ul>
+        <a class="btn-teal" href="appointment.html?doctor=kavya">Book with Dr Kavya <i class="ic-circle white" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+      </div>
+    </div>
+    <div class="doc-main">
+      <h2 class="h2" data-anim="rise">Dr Kavya Iyer</h2>
+      <p class="doc-creds" data-anim="rise">BDS · MDS (Orthodontics &amp; Dentofacial Orthopaedics), Meenakshi Ammal Dental College</p>
+
+      <div class="doc-section" data-anim="rise">
+        <h3>Background</h3>
+        <p>Dr Kavya joined Dentora in 2023 to build the clinic's clear aligner practice. She treats adults, teens, and children with complex bite issues, and is certified by Invisalign, ClearPath, and 32Watts.</p>
+      </div>
+
+      <div class="doc-section" data-anim="rise">
+        <h3>Specialisations</h3>
+        <ul class="doc-list">
+          <li>Invisible aligner treatment (Invisalign, ClearPath)</li>
+          <li>Metal &amp; ceramic braces</li>
+          <li>Early interceptive orthodontics for children</li>
+          <li>Retainer and post-treatment care</li>
+        </ul>
+      </div>
+
+      <div class="doc-section" data-anim="rise">
+        <h3>Training &amp; Memberships</h3>
+        <ul class="doc-list">
+          <li>BDS (2017) — Meenakshi Ammal Dental College, Chennai</li>
+          <li>MDS in Orthodontics (2021) — Meenakshi Ammal Dental College</li>
+          <li>Certified Invisalign Provider · Certified ClearPath Provider</li>
+          <li>Member — Indian Orthodontic Society</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT TRIO ================= -->
+<section class="contact-trio">
+  <div class="wrap">
+    <div class="ct-head">
+      <span class="badge">Book Your Visit</span>
+      <h2 class="h2">Book directly with the dentist<br>you'd like to see.</h2>
+      <p class="lede">Choose your preferred dentist in the booking form. If you're not sure, Dr Priya sees every new patient by default.</p>
+    </div>
+    <div class="ct-grid">
+      <a class="ct-card ct-call" href="tel:+914426260000"><span class="ct-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.6 5.4c.3-1 1.2-1.7 2.3-1.7h1.6c.9 0 1.7.6 2 1.4l.9 2.6c.2.7 0 1.5-.6 2L9.7 10.9a11.4 11.4 0 0 0 3.4 3.4l1.2-1.1c.5-.5 1.3-.7 2-.5l2.6.9c.8.3 1.4 1.1 1.4 2v1.6c0 1.1-.7 2-1.7 2.3-8.4 2.3-16.3-5.6-14-14z"/></svg></span><h3>Call the clinic</h3><p class="ct-value">+91 44 2626 0000</p><p class="ct-note">Mon–Sat 9 am – 9 pm · Sun 9 am – 2 pm</p></a>
+      <a class="ct-card ct-wa" href="https://wa.me/914426260000?text=Hi%20Dentora%2C%20I%27d%20like%20to%20book%20an%20appointment."><span class="ct-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.8-.9-2.1-1-.28-.1-.5-.15-.7.15-.2.3-.75.9-.9 1.1-.18.2-.35.2-.65.05a8.5 8.5 0 0 1-2.5-1.55 9.5 9.5 0 0 1-1.75-2.15c-.2-.35 0-.5.15-.65.15-.15.3-.35.5-.55.15-.2.2-.3.3-.5.1-.2.05-.4-.02-.55-.07-.15-.7-1.65-.95-2.25-.25-.6-.5-.5-.7-.5h-.6c-.2 0-.55.07-.85.4-.3.32-1.1 1.08-1.1 2.63 0 1.55 1.15 3.05 1.3 3.25.15.2 2.25 3.45 5.5 4.85 3.25 1.4 3.25.93 3.85.88.6-.05 1.85-.75 2.1-1.5.28-.75.28-1.4.2-1.5-.08-.1-.28-.15-.58-.3zM12 22a10 10 0 0 1-5.05-1.37L2 22l1.42-4.85A10 10 0 1 1 12 22z"/></svg></span><h3>WhatsApp us</h3><p class="ct-value">+91 44 2626 0000</p><p class="ct-note">Reply within 15 minutes during clinic hours</p></a>
+      <a class="ct-card ct-form" href="appointment.html"><span class="ct-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M8 10h8M8 14h8M8 18h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><h3>Book online</h3><p class="ct-value">Full booking form →</p><p class="ct-note">We'll call you back within 2 hours.</p></a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand"><h2 class="h2">Your smile is welcome<br>in Anna Nagar.</h2>
+        <address class="foot-nap"><p><b>Dentora Dental Clinic</b></p><p>No. 42, 2nd Avenue, Block AA,</p><p>Anna Nagar, Chennai — 600 040</p><p><a href="tel:+914426260000">+91 44 2626 0000</a> · <a href="mailto:hello@dentora.in">hello@dentora.in</a></p><p>Mon–Sat 9 am – 9 pm · Sun 9 am – 2 pm</p></address>
+      </div>
+      <div class="foot-news"><p>Prefer email? Get monthly oral-health tips and Anna Nagar clinic updates — no spam.</p>
+        <form class="news-form" onsubmit="return false" aria-label="Newsletter signup">
+          <svg class="nf-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="m4 8 7.1 4.6a1.7 1.7 0 0 0 1.8 0L20 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <input type="email" placeholder="Your email address" aria-label="Your email address"><button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="foot-line"></div>
+    <div class="foot-cols">
+      <div class="fcol"><h4>CLINIC</h4><a href="index.html">Home</a><a href="services.html">Services</a><a href="doctors.html">Our Dentist</a><a href="index.html#testimonial">Reviews</a></div>
+      <div class="fcol"><h4>FOR PATIENTS</h4><a href="pricing.html">Pricing &amp; Insurance</a><a href="location.html">Location &amp; Timings</a><a href="appointment.html">Book Appointment</a><a href="faq.html">FAQ</a></div>
+      <div class="fcol"><h4>LEGAL</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cancellation Policy</a><a href="#">Consent Forms</a></div>
+      <div class="fcol fcol-wide"><h4>TALK TO SOMEONE</h4><a class="fmail" href="mailto:hello@dentora.in">hello@dentora.in</a><p class="ffollow">Follow Dentora</p>
+        <div class="socials">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.5l.4-2.9h-2.9V8.8c0-.85.24-1.42 1.45-1.42h1.55V4.78c-.27-.04-1.2-.12-2.28-.12-2.25 0-3.79 1.37-3.79 3.9v2.14H8v2.9h2.43V21h3.07z" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.7" stroke="currentColor" stroke-width="1.7"/><circle cx="16.9" cy="7.1" r="1.1" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M21.4 8.2a2.5 2.5 0 0 0-1.75-1.77C18.1 6 12 6 12 6s-6.1 0-7.65.43A2.5 2.5 0 0 0 2.6 8.2C2.2 9.76 2.2 12 2.2 12s0 2.24.4 3.8a2.5 2.5 0 0 0 1.75 1.77C5.9 18 12 18 12 18s6.1 0 7.65-.43a2.5 2.5 0 0 0 1.75-1.77c.4-1.56.4-3.8.4-3.8s0-2.24-.4-3.8zM10.1 14.95v-5.9L15.2 12l-5.1 2.95z" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="wordmark" aria-hidden="true">Dentora</div>
+    <div class="foot-bar"><span>© 2026 Dentora Dental Clinic · Anna Nagar, Chennai</span><span>Made with care in Chennai</span><span><a href="#">Sitemap</a></span></div>
+  </div>
+</footer>
+
+<a class="wa-bubble" href="https://wa.me/914426260000?text=Hi%20Dentora%2C%20I%27d%20like%20to%20book%20an%20appointment." aria-label="Chat with Dentora on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.8-.9-2.1-1-.28-.1-.5-.15-.7.15-.2.3-.75.9-.9 1.1-.18.2-.35.2-.65.05a8.5 8.5 0 0 1-2.5-1.55 9.5 9.5 0 0 1-1.75-2.15c-.2-.35 0-.5.15-.65.15-.15.3-.35.5-.55.15-.2.2-.3.3-.5.1-.2.05-.4-.02-.55-.07-.15-.7-1.65-.95-2.25-.25-.6-.5-.5-.7-.5h-.6c-.2 0-.55.07-.85.4-.3.32-1.1 1.08-1.1 2.63 0 1.55 1.15 3.05 1.3 3.25.15.2 2.25 3.45 5.5 4.85 3.25 1.4 3.25.93 3.85.88.6-.05 1.85-.75 2.1-1.5.28-.75.28-1.4.2-1.5-.08-.1-.28-.15-.58-.3zM12 22a10 10 0 0 1-5.05-1.37L2 22l1.42-4.85A10 10 0 1 1 12 22z"/></svg></a>
+
+<script src="script.js"></script>
+</body>
+</html>

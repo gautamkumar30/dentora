@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  Dentora — Services page
+  Phase 2 · content-strategy-v1
+  Every specific price/fact is a plausible placeholder.
+  Grep FIXME to find every string the clinic owner must replace.
+  ============================================================
+-->
+<html lang="en-IN" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Dental Services in Anna Nagar, Chennai | Dentora Dental Clinic</title>
+<meta name="description" content="Full dental services in Anna Nagar — checkups, cleaning, root canal, kids' dentistry, aligners, implants, whitening. Transparent pricing, cashless insurance. Call +91 44 2626 0000."><!-- FIXME: phone -->
+<link rel="canonical" href="https://www.dentora.in/services.html"><!-- FIXME: domain -->
+<meta name="robots" content="index,follow,max-image-preview:large">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="Dentora Dental Clinic">
+<meta property="og:title" content="Dental Services in Anna Nagar, Chennai | Dentora">
+<meta property="og:description" content="Family dental services — checkups, root canal, kids' dentistry, aligners, implants. Written treatment plans, cashless insurance.">
+<meta property="og:url" content="https://www.dentora.in/services.html"><!-- FIXME: domain -->
+<meta property="og:image" content="https://www.dentora.in/og-cover.jpg"><!-- FIXME: OG image -->
+
+<link rel="alternate" hreflang="en-IN" href="https://www.dentora.in/services.html">
+<link rel="alternate" hreflang="ta-IN" href="https://www.dentora.in/ta/services.html">
+<link rel="alternate" hreflang="x-default" href="https://www.dentora.in/services.html">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<!-- Service catalog schema (10 services) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalBusiness",
+  "@id": "https://www.dentora.in/services.html#services",
+  "name": "Dentora Dental Clinic — Services",
+  "url": "https://www.dentora.in/services.html",
+  "medicalSpecialty": ["Dentistry","PediatricDentistry","Orthodontics","Prosthodontics"],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Dental services",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Dental Checkup & Consultation" }, "price": "0", "priceCurrency": "INR" },
+      { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Teeth Cleaning (Scaling & Polishing)" }, "price": "800", "priceCurrency": "INR" },
+      { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Composite Filling" }, "price": "1200", "priceCurrency": "INR" },
+      { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Root Canal Treatment" }, "price": "4500", "priceCurrency": "INR" },
+      { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Zirconia Crown" }, "price": "9500", "priceCurrency": "INR" },
+      { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Kids' Dentistry" }, "price": "500", "priceCurrency": "INR" },
+      { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Invisible Aligners" }, "price": "75000", "priceCurrency": "INR" },
+      { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Dental Implants" }, "price": "28000", "priceCurrency": "INR" },
+      { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Teeth Whitening" }, "price": "6500", "priceCurrency": "INR" },
+      { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Wisdom Tooth Removal" }, "price": "3500", "priceCurrency": "INR" }
+    ]
+  }
+}
+</script>
+</head>
+<body class="page">
+
+<!-- ================= NAV (shared across pages) ================= -->
+<header class="nav nav-solid">
+  <a class="logo" href="index.html" aria-label="Dentora — home">
+    <svg class="logo-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.6c-1.5-1-3.2-1.3-4.7-.8C5.3 3.5 4.2 5.4 4.2 8c0 1.9.4 3.6.9 5.4.5 1.8.8 3.5 1 5.2.1 1.2.9 2 1.9 2 1 0 1.6-.7 1.8-1.9l.5-3c.2-1.1.8-1.7 1.7-1.7s1.5.6 1.7 1.7l.5 3c.2 1.2.8 1.9 1.8 1.9 1 0 1.8-.8 1.9-2 .2-1.7.5-3.4 1-5.2.5-1.8.9-3.5.9-5.4 0-2.6-1.1-4.5-3.1-5.2-1.5-.5-3.2-.2-4.7.8z" fill="currentColor"/></svg>
+    <span>Dentora</span>
+  </a>
+  <nav class="nav-pills" aria-label="Primary">
+    <a class="npill" href="index.html">Home</a>
+    <a class="npill is-active" href="services.html">Services</a>
+    <a class="npill" href="doctors.html">Doctors</a>
+    <a class="npill" href="pricing.html">Pricing</a>
+    <a class="npill" href="faq.html">FAQ</a>
+    <a class="npill" href="contact.html">Contact</a>
+  </nav>
+  <div class="nav-right">
+    <button class="lang-toggle" aria-label="Switch language"><span class="lang-en is-active">EN</span><span class="lang-sep">/</span><span class="lang-ta">தமிழ்</span></button>
+    <a class="btn-teal nav-cta" href="appointment.html">Book Appointment</a>
+  </div>
+</header>
+
+<!-- ================= PAGE HERO (slim) ================= -->
+<section class="page-hero">
+  <div class="wrap">
+    <span class="badge">Our Services</span>
+    <h1 class="page-h1">Everything your family needs<br>under one calm roof.</h1>
+    <p class="page-lede">From a routine checkup for your seven-year-old to a full-mouth implant plan for your parents — Dentora handles it all in Anna Nagar, with written treatment plans and honest starting prices.</p>
+    <ul class="crumbs" aria-label="Breadcrumb">
+      <li><a href="index.html">Home</a></li>
+      <li aria-current="page">Services</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= CATEGORY NAV ================= -->
+<nav class="catnav" aria-label="Service categories">
+  <div class="wrap catnav-inner">
+    <a href="#preventive" class="catpill is-active">Preventive</a>
+    <a href="#restorative" class="catpill">Restorative</a>
+    <a href="#cosmetic" class="catpill">Cosmetic</a>
+    <a href="#surgical" class="catpill">Surgical</a>
+    <a href="#kids" class="catpill">Kids</a>
+    <a href="#emergency" class="catpill">Emergency</a>
+  </div>
+</nav>
+
+<!-- ================= PREVENTIVE ================= -->
+<section class="svc-block" id="preventive">
+  <div class="wrap">
+    <div class="svc-block-head">
+      <span class="badge">Preventive Care</span>
+      <h2 class="h2">The two visits a year<br>that save you five later.</h2>
+      <p class="lede">Regular preventive care is 4× cheaper than repair. Two checkups a year catch problems while they're still small.</p>
+    </div>
+
+    <article class="svc-detail" data-anim="rise">
+      <div class="svc-detail-left">
+        <span class="svc-ic-lg" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3c-2 0-3.5 1-4.5 1S5 3.5 5 6c0 3 1 6 2 9s2 6 4 6 2-3 2-4 0-4 2-4c1 0 2 1 2 4s0 4 2 4c2 0 3-3 4-6s2-6 2-9c0-2.5-1.5-2-2.5-2S14 3 12 3z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </span>
+        <h3>Dental Checkup &amp; Consultation</h3>
+        <p>Your first visit is free. Includes a complete oral exam, one IOPA digital X-ray, and a written treatment plan you take home before you decide on anything. Dr Priya personally sees every new patient.</p>
+        <ul class="svc-meta">
+          <li><b>What's included</b><span>Exam · one X-ray · treatment plan</span></li>
+          <li><b>Time</b><span>25–30 min</span></li>
+          <li><b>Starting price</b><span>₹0 <em>· first visit free</em></span></li>
+        </ul>
+      </div>
+      <div class="svc-detail-right">
+        <a class="btn-teal" href="appointment.html">Book a checkup <i class="ic-circle white" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+      </div>
+    </article>
+
+    <article class="svc-detail" data-anim="rise">
+      <div class="svc-detail-left">
+        <span class="svc-ic-lg" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M9 15c1 .8 2 1 3 1s2-.2 3-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="9" cy="10" r=".7" fill="currentColor"/><circle cx="15" cy="10" r=".7" fill="currentColor"/></svg>
+        </span>
+        <h3>Teeth Cleaning (Scaling &amp; Polishing)</h3>
+        <p>Ultrasonic scaling removes tartar the toothbrush can't reach. Polishing smooths the tooth surface so plaque takes longer to return. Most patients are in and out in 30 minutes — one visit, both jaws.</p>
+        <ul class="svc-meta">
+          <li><b>What's included</b><span>Ultrasonic scaling · polishing · fluoride rinse</span></li>
+          <li><b>Time</b><span>30 min</span></li>
+          <li><b>Starting price</b><span>From ₹800 <em>· both jaws</em></span></li>
+        </ul>
+      </div>
+      <div class="svc-detail-right">
+        <a class="btn-teal" href="appointment.html">Book a cleaning <i class="ic-circle white" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= RESTORATIVE ================= -->
+<section class="svc-block svc-block-alt" id="restorative">
+  <div class="wrap">
+    <div class="svc-block-head">
+      <span class="badge">Restorative</span>
+      <h2 class="h2">Save the tooth first.<br>Extract only if we must.</h2>
+      <p class="lede">Modern fillings, single-sitting root canals, and metal-free crowns. We use materials that colour-match your existing teeth so nobody knows you had it done.</p>
+    </div>
+
+    <article class="svc-detail" data-anim="rise">
+      <div class="svc-detail-left">
+        <span class="svc-ic-lg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 12c0-4 2-7 6-7s6 3 6 7-2 8-6 8-6-4-6-8z" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Composite (Tooth-coloured) Filling</h3>
+        <p>Tooth-coloured composite that bonds to your natural enamel. No silver, no metal. Usually done in a single 30-minute visit. Priced per surface, not per tooth — small fillings cost less than large ones.</p>
+        <ul class="svc-meta">
+          <li><b>Materials</b><span>3M Filtek · Ivoclar Tetric</span></li>
+          <li><b>Time</b><span>30 min per tooth</span></li>
+          <li><b>Starting price</b><span>From ₹1,200 <em>· per surface</em></span></li>
+        </ul>
+      </div>
+      <div class="svc-detail-right">
+        <a class="btn-teal" href="appointment.html">Book a consultation <i class="ic-circle white" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+      </div>
+    </article>
+
+    <article class="svc-detail" data-anim="rise">
+      <div class="svc-detail-left">
+        <span class="svc-ic-lg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v6M8 5l4 4 4-4M6 12c0 5 2 9 6 9s6-4 6-9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>Root Canal Treatment (RCT)</h3>
+        <p>Single-sitting root canals for most anterior teeth. Rotary instruments and modern anaesthesia make it painless — the myth of the "painful root canal" is exactly that. You save the tooth instead of extracting it.</p>
+        <ul class="svc-meta">
+          <li><b>What's included</b><span>Anaesthesia · rotary RCT · post-op X-ray</span></li>
+          <li><b>Time</b><span>45–90 min · usually one visit</span></li>
+          <li><b>Starting price</b><span>From ₹4,500 <em>· anterior tooth</em></span></li>
+        </ul>
+      </div>
+      <div class="svc-detail-right">
+        <a class="btn-teal" href="appointment.html">Book an RCT consult <i class="ic-circle white" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+      </div>
+    </article>
+
+    <article class="svc-detail" data-anim="rise">
+      <div class="svc-detail-left">
+        <span class="svc-ic-lg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 8h10l-1 12H8L7 8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 1 1 6 0v2" stroke="currentColor" stroke-width="1.5"/></svg></span>
+        <h3>Zirconia Crown</h3>
+        <p>Metal-free crown that looks and behaves like the tooth next to it. Fitted over an RCT-treated tooth or a broken tooth to restore full function. Made in a dedicated dental lab — fitting takes two visits, one week apart.</p>
+        <ul class="svc-meta">
+          <li><b>Materials</b><span>Zolid Zirconia · PFM alternative</span></li>
+          <li><b>Time</b><span>2 visits · one week gap</span></li>
+          <li><b>Starting price</b><span>From ₹9,500 <em>· per crown</em></span></li>
+        </ul>
+      </div>
+      <div class="svc-detail-right">
+        <a class="btn-teal" href="appointment.html">Book a crown consult <i class="ic-circle white" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= COSMETIC ================= -->
+<section class="svc-block" id="cosmetic">
+  <div class="wrap">
+    <div class="svc-block-head">
+      <span class="badge">Cosmetic</span>
+      <h2 class="h2">A confident smile,<br>on your calendar.</h2>
+      <p class="lede">Aligners, whitening, and veneers — quiet cosmetic dentistry for adults who want their smile to look like themselves, only better.</p>
+    </div>
+
+    <article class="svc-detail" data-anim="rise">
+      <div class="svc-detail-left">
+        <span class="svc-ic-lg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h16M8 8v8M16 8v8M12 6v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Invisible Aligners</h3>
+        <p>Clear aligners (Invisalign and Indian alternatives like ClearPath and 32Watts) replace metal braces for adults and teens. Removable for meals. Full treatment 6–18 months depending on complexity.</p>
+        <ul class="svc-meta">
+          <li><b>Brands</b><span>Invisalign · ClearPath · 32Watts</span></li>
+          <li><b>Time</b><span>6–18 months</span></li>
+          <li><b>Starting price</b><span>From ₹75,000 <em>· 3/6/12-mo EMI available</em></span></li>
+        </ul>
+      </div>
+      <div class="svc-detail-right">
+        <a class="btn-teal" href="appointment.html">Book an aligner consult <i class="ic-circle white" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+      </div>
+    </article>
+
+    <article class="svc-detail" data-anim="rise">
+      <div class="svc-detail-left">
+        <span class="svc-ic-lg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M8 12c0-2 2-4 4-4s4 2 4 4-2 4-4 4-4-2-4-4z" stroke="currentColor" stroke-width="1.5"/></svg></span>
+        <h3>In-Chair Teeth Whitening</h3>
+        <p>Professional whitening in one 60-minute visit. Two to four shades lighter, no take-home kit needed. Safe for most patients — we screen with a cleaning first to make sure the shade change lasts.</p>
+        <ul class="svc-meta">
+          <li><b>Method</b><span>LED-activated hydrogen peroxide gel</span></li>
+          <li><b>Time</b><span>60 min · single visit</span></li>
+          <li><b>Starting price</b><span>From ₹6,500</span></li>
+        </ul>
+      </div>
+      <div class="svc-detail-right">
+        <a class="btn-teal" href="appointment.html">Book a whitening slot <i class="ic-circle white" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= SURGICAL ================= -->
+<section class="svc-block svc-block-alt" id="surgical">
+  <div class="wrap">
+    <div class="svc-block-head">
+      <span class="badge">Surgical</span>
+      <h2 class="h2">Implants that feel like<br>the teeth you had at 20.</h2>
+      <p class="lede">From a single missing tooth to a full-mouth restoration. We use only titanium implants from Nobel Biocare and Straumann — the same brands used in Chennai's top specialist clinics.</p>
+    </div>
+
+    <article class="svc-detail" data-anim="rise">
+      <div class="svc-detail-left">
+        <span class="svc-ic-lg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="8" y="4" width="8" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M12 14v6M9 20h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Single Dental Implant</h3>
+        <p>Titanium implant surgically placed in the jawbone. Healing takes 3–4 months, then the crown fits on top. Behaves and looks like a natural tooth for 20+ years.</p>
+        <ul class="svc-meta">
+          <li><b>Brands</b><span>Nobel Biocare · Straumann · Osstem</span></li>
+          <li><b>Time</b><span>3–4 months healing + crown fit</span></li>
+          <li><b>Starting price</b><span>From ₹28,000 <em>/ implant · EMI available</em></span></li>
+        </ul>
+      </div>
+      <div class="svc-detail-right">
+        <a class="btn-teal" href="appointment.html">Book an implant consult <i class="ic-circle white" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+      </div>
+    </article>
+
+    <article class="svc-detail" data-anim="rise">
+      <div class="svc-detail-left">
+        <span class="svc-ic-lg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Wisdom Tooth Removal</h3>
+        <p>Straight-forward extractions and impacted wisdom teeth. We take a panoramic X-ray first to plan the exact approach and check nerve proximity. Recovery is typically 3–5 days.</p>
+        <ul class="svc-meta">
+          <li><b>What's included</b><span>Panoramic X-ray · surgical extraction · post-op meds</span></li>
+          <li><b>Time</b><span>45–90 min</span></li>
+          <li><b>Starting price</b><span>From ₹3,500 <em>· straight extraction</em></span></li>
+        </ul>
+      </div>
+      <div class="svc-detail-right">
+        <a class="btn-teal" href="appointment.html">Book an extraction consult <i class="ic-circle white" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= KIDS ================= -->
+<section class="svc-block" id="kids">
+  <div class="wrap">
+    <div class="svc-block-head">
+      <span class="badge">Kids' Dentistry</span>
+      <h2 class="h2">A first dentist visit<br>that doesn't end in tears.</h2>
+      <p class="lede">A dedicated kids' corner with toys and colouring books, dentists trained in child-friendly language, and a no-scary-drill policy where the treatment allows.</p>
+    </div>
+
+    <article class="svc-detail" data-anim="rise">
+      <div class="svc-detail-left">
+        <span class="svc-ic-lg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 10a4 4 0 1 1 8 0v4a4 4 0 0 1-8 0v-4z" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v3M6 6l2 2M18 6l-2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>First-visit Kids' Checkup</h3>
+        <p>For children aged 3+. A gentle exam, count-the-teeth game, a chair ride, and a lollipop-free reward at the end. No scary instruments in view. If treatment is needed, we schedule it for the next visit so the first stays positive.</p>
+        <ul class="svc-meta">
+          <li><b>Ages</b><span>3+ · we recommend the first visit by age 3</span></li>
+          <li><b>Time</b><span>15–20 min</span></li>
+          <li><b>Starting price</b><span>From ₹500 <em>· free with a parent's checkup</em></span></li>
+        </ul>
+      </div>
+      <div class="svc-detail-right">
+        <a class="btn-teal" href="appointment.html">Book kids' checkup <i class="ic-circle white" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+      </div>
+    </article>
+
+    <article class="svc-detail" data-anim="rise">
+      <div class="svc-detail-left">
+        <span class="svc-ic-lg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M8 12h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Fluoride Varnish &amp; Sealants</h3>
+        <p>Painless preventive treatments that reduce cavity risk by up to 70%. Fluoride varnish is painted on in seconds. Sealants seal the deep grooves of newly-erupted molars. Both take 10–15 minutes total.</p>
+        <ul class="svc-meta">
+          <li><b>Best age</b><span>Sealants: 6–14 · Fluoride: 3+</span></li>
+          <li><b>Time</b><span>10–15 min</span></li>
+          <li><b>Starting price</b><span>From ₹800 <em>· per treatment</em></span></li>
+        </ul>
+      </div>
+      <div class="svc-detail-right">
+        <a class="btn-teal" href="appointment.html">Book kids' sealants <i class="ic-circle white" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= EMERGENCY ================= -->
+<section class="svc-block svc-block-alt" id="emergency">
+  <div class="wrap">
+    <div class="svc-block-head">
+      <span class="badge">Emergency</span>
+      <h2 class="h2">Same-day help for<br>the things that can't wait.</h2>
+      <p class="lede">Chipped tooth, severe pain, a filling that fell out, a swollen jaw — call us before 10 pm and we'll fit you in the same day or refer you to the nearest 24-hour hospital dentist.</p>
+    </div>
+
+    <div class="emergency-box" data-anim="rise">
+      <div class="em-left">
+        <span class="em-badge">Call before 10 pm</span>
+        <h3>Dental emergencies</h3>
+        <p>We keep 3 slots blocked every day for emergencies. If you call between 9 am and 10 pm, we'll almost always fit you in the same day.</p>
+      </div>
+      <div class="em-right">
+        <!-- FIXME: phone -->
+        <a class="btn-teal btn-lg" href="tel:+914426260000">
+          <i class="ic-circle white" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.6 5.4c.3-1 1.2-1.7 2.3-1.7h1.6c.9 0 1.7.6 2 1.4l.9 2.6c.2.7 0 1.5-.6 2L9.7 10.9a11.4 11.4 0 0 0 3.4 3.4l1.2-1.1c.5-.5 1.3-.7 2-.5l2.6.9c.8.3 1.4 1.1 1.4 2v1.6c0 1.1-.7 2-1.7 2.3-8.4 2.3-16.3-5.6-14-14z"/></svg></i>
+          <span>Call +91 44 2626 0000</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT TRIO (reused) ================= -->
+<section class="contact-trio">
+  <div class="wrap">
+    <div class="ct-head">
+      <span class="badge">Book Your Visit</span>
+      <h2 class="h2">Three ways to reach us —<br>whichever feels easiest.</h2>
+      <p class="lede">Same-day appointments almost always available. Reply within 15 minutes during clinic hours.</p>
+    </div>
+    <div class="ct-grid">
+      <a class="ct-card ct-call" href="tel:+914426260000"><!-- FIXME: phone -->
+        <span class="ct-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.6 5.4c.3-1 1.2-1.7 2.3-1.7h1.6c.9 0 1.7.6 2 1.4l.9 2.6c.2.7 0 1.5-.6 2L9.7 10.9a11.4 11.4 0 0 0 3.4 3.4l1.2-1.1c.5-.5 1.3-.7 2-.5l2.6.9c.8.3 1.4 1.1 1.4 2v1.6c0 1.1-.7 2-1.7 2.3-8.4 2.3-16.3-5.6-14-14z"/></svg></span>
+        <h3>Call the clinic</h3>
+        <p class="ct-value">+91 44 2626 0000</p>
+        <p class="ct-note">Mon–Sat 9 am – 9 pm · Sun 9 am – 2 pm</p>
+      </a>
+      <a class="ct-card ct-wa" href="https://wa.me/914426260000?text=Hi%20Dentora%2C%20I%27d%20like%20to%20book%20an%20appointment."><!-- FIXME: phone -->
+        <span class="ct-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.8-.9-2.1-1-.28-.1-.5-.15-.7.15-.2.3-.75.9-.9 1.1-.18.2-.35.2-.65.05a8.5 8.5 0 0 1-2.5-1.55 9.5 9.5 0 0 1-1.75-2.15c-.2-.35 0-.5.15-.65.15-.15.3-.35.5-.55.15-.2.2-.3.3-.5.1-.2.05-.4-.02-.55-.07-.15-.7-1.65-.95-2.25-.25-.6-.5-.5-.7-.5h-.6c-.2 0-.55.07-.85.4-.3.32-1.1 1.08-1.1 2.63 0 1.55 1.15 3.05 1.3 3.25.15.2 2.25 3.45 5.5 4.85 3.25 1.4 3.25.93 3.85.88.6-.05 1.85-.75 2.1-1.5.28-.75.28-1.4.2-1.5-.08-.1-.28-.15-.58-.3zM12 22a10 10 0 0 1-5.05-1.37L2 22l1.42-4.85A10 10 0 1 1 12 22z"/></svg></span>
+        <h3>WhatsApp us</h3>
+        <p class="ct-value">+91 44 2626 0000</p>
+        <p class="ct-note">Reply within 15 minutes during clinic hours</p>
+      </a>
+      <a class="ct-card ct-form" href="appointment.html">
+        <span class="ct-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M8 10h8M8 14h8M8 18h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <h3>Book online</h3>
+        <p class="ct-value">Full booking form →</p>
+        <p class="ct-note">We'll call you back within 2 hours.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER (shared) ================= -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <h2 class="h2">Your smile is welcome<br>in Anna Nagar.</h2>
+        <address class="foot-nap"><!-- FIXME: NAP -->
+          <p><b>Dentora Dental Clinic</b></p>
+          <p>No. 42, 2nd Avenue, Block AA,</p>
+          <p>Anna Nagar, Chennai — 600 040</p>
+          <p><a href="tel:+914426260000">+91 44 2626 0000</a> · <a href="mailto:hello@dentora.in">hello@dentora.in</a></p>
+          <p>Mon–Sat 9 am – 9 pm · Sun 9 am – 2 pm</p>
+        </address>
+      </div>
+      <div class="foot-news">
+        <p>Prefer email? Get monthly oral-health tips and Anna Nagar clinic updates — no spam.</p>
+        <form class="news-form" onsubmit="return false" aria-label="Newsletter signup">
+          <svg class="nf-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="m4 8 7.1 4.6a1.7 1.7 0 0 0 1.8 0L20 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <input type="email" placeholder="Your email address" aria-label="Your email address">
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="foot-line"></div>
+    <div class="foot-cols">
+      <div class="fcol"><h4>CLINIC</h4>
+        <a href="index.html">Home</a><a href="services.html">Services</a><a href="doctors.html">Our Dentist</a><a href="index.html#testimonial">Reviews</a>
+      </div>
+      <div class="fcol"><h4>FOR PATIENTS</h4>
+        <a href="pricing.html">Pricing &amp; Insurance</a><a href="location.html">Location &amp; Timings</a><a href="appointment.html">Book Appointment</a><a href="faq.html">FAQ</a>
+      </div>
+      <div class="fcol"><h4>LEGAL</h4>
+        <a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cancellation Policy</a><a href="#">Consent Forms</a>
+      </div>
+      <div class="fcol fcol-wide"><h4>TALK TO SOMEONE</h4>
+        <a class="fmail" href="mailto:hello@dentora.in">hello@dentora.in</a>
+        <p class="ffollow">Follow Dentora</p>
+        <div class="socials">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.5l.4-2.9h-2.9V8.8c0-.85.24-1.42 1.45-1.42h1.55V4.78c-.27-.04-1.2-.12-2.28-.12-2.25 0-3.79 1.37-3.79 3.9v2.14H8v2.9h2.43V21h3.07z" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.7" stroke="currentColor" stroke-width="1.7"/><circle cx="16.9" cy="7.1" r="1.1" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M21.4 8.2a2.5 2.5 0 0 0-1.75-1.77C18.1 6 12 6 12 6s-6.1 0-7.65.43A2.5 2.5 0 0 0 2.6 8.2C2.2 9.76 2.2 12 2.2 12s0 2.24.4 3.8a2.5 2.5 0 0 0 1.75 1.77C5.9 18 12 18 12 18s6.1 0 7.65-.43a2.5 2.5 0 0 0 1.75-1.77c.4-1.56.4-3.8.4-3.8s0-2.24-.4-3.8zM10.1 14.95v-5.9L15.2 12l-5.1 2.95z" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="wordmark" aria-hidden="true">Dentora</div>
+    <div class="foot-bar">
+      <span>© 2026 Dentora Dental Clinic · Anna Nagar, Chennai</span>
+      <span>Made with care in Chennai</span>
+      <span><a href="#">Sitemap</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp bubble --><!-- FIXME: phone -->
+<a class="wa-bubble" href="https://wa.me/914426260000?text=Hi%20Dentora%2C%20I%27d%20like%20to%20book%20an%20appointment." aria-label="Chat with Dentora on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.8-.9-2.1-1-.28-.1-.5-.15-.7.15-.2.3-.75.9-.9 1.1-.18.2-.35.2-.65.05a8.5 8.5 0 0 1-2.5-1.55 9.5 9.5 0 0 1-1.75-2.15c-.2-.35 0-.5.15-.65.15-.15.3-.35.5-.55.15-.2.2-.3.3-.5.1-.2.05-.4-.02-.55-.07-.15-.7-1.65-.95-2.25-.25-.6-.5-.5-.7-.5h-.6c-.2 0-.55.07-.85.4-.3.32-1.1 1.08-1.1 2.63 0 1.55 1.15 3.05 1.3 3.25.15.2 2.25 3.45 5.5 4.85 3.25 1.4 3.25.93 3.85.88.6-.05 1.85-.75 2.1-1.5.28-.75.28-1.4.2-1.5-.08-.1-.28-.15-.58-.3zM12 22a10 10 0 0 1-5.05-1.37L2 22l1.42-4.85A10 10 0 1 1 12 22z"/></svg>
+</a>
+
+<script src="script.js"></script>
+</body>
+</html>

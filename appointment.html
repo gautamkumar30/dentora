@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<!-- Dentora — Appointment (multi-step form) · Phase 2 · content-strategy-v1 · FIXME markers below -->
+<html lang="en-IN" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Book an Appointment | Dentora Dental Clinic, Anna Nagar Chennai</title>
+<meta name="description" content="Book your dental appointment at Dentora Anna Nagar in 3 quick steps. First consultation is free. Choose your service, dentist, and preferred time.">
+<link rel="canonical" href="https://www.dentora.in/appointment.html">
+<meta name="robots" content="index,follow">
+
+<meta property="og:type" content="website"><meta property="og:locale" content="en_IN"><meta property="og:site_name" content="Dentora Dental Clinic">
+<meta property="og:title" content="Book an Appointment — Dentora Anna Nagar">
+<meta property="og:description" content="Book in 3 steps. First consultation free.">
+<meta property="og:url" content="https://www.dentora.in/appointment.html">
+<meta property="og:image" content="https://www.dentora.in/og-cover.jpg">
+
+<link rel="alternate" hreflang="en-IN" href="https://www.dentora.in/appointment.html">
+<link rel="alternate" hreflang="ta-IN" href="https://www.dentora.in/ta/appointment.html">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+
+<header class="nav nav-solid">
+  <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.6c-1.5-1-3.2-1.3-4.7-.8C5.3 3.5 4.2 5.4 4.2 8c0 1.9.4 3.6.9 5.4.5 1.8.8 3.5 1 5.2.1 1.2.9 2 1.9 2 1 0 1.6-.7 1.8-1.9l.5-3c.2-1.1.8-1.7 1.7-1.7s1.5.6 1.7 1.7l.5 3c.2 1.2.8 1.9 1.8 1.9 1 0 1.8-.8 1.9-2 .2-1.7.5-3.4 1-5.2.5-1.8.9-3.5.9-5.4 0-2.6-1.1-4.5-3.1-5.2-1.5-.5-3.2-.2-4.7.8z" fill="currentColor"/></svg><span>Dentora</span></a>
+  <nav class="nav-pills" aria-label="Primary">
+    <a class="npill" href="index.html">Home</a>
+    <a class="npill" href="services.html">Services</a>
+    <a class="npill" href="doctors.html">Doctors</a>
+    <a class="npill" href="pricing.html">Pricing</a>
+    <a class="npill" href="faq.html">FAQ</a>
+    <a class="npill" href="contact.html">Contact</a>
+  </nav>
+  <div class="nav-right">
+    <button class="lang-toggle" aria-label="Switch language"><span class="lang-en is-active">EN</span><span class="lang-sep">/</span><span class="lang-ta">தமிழ்</span></button>
+    <a class="btn-teal nav-cta is-active" href="appointment.html">Book Appointment</a>
+  </div>
+</header>
+
+<section class="page-hero page-hero-tight">
+  <div class="wrap">
+    <span class="badge">Book Your Visit</span>
+    <h1 class="page-h1">Three quick steps.<br>Free first consultation.</h1>
+    <p class="page-lede">We'll call you back within 2 hours to confirm your slot. Need a same-day appointment? WhatsApp is faster.</p>
+  </div>
+</section>
+
+<!-- ================= MULTI-STEP FORM ================= -->
+<section class="appt-form-section">
+  <div class="wrap appt-wrap">
+
+    <!-- progress -->
+    <ol class="appt-progress" aria-label="Booking progress">
+      <li class="is-active" data-step="1"><span class="ap-num">1</span><span class="ap-label">Service</span></li>
+      <li data-step="2"><span class="ap-num">2</span><span class="ap-label">Time</span></li>
+      <li data-step="3"><span class="ap-num">3</span><span class="ap-label">Your details</span></li>
+    </ol>
+
+    <form class="appt-form" id="apptForm" onsubmit="return false" aria-label="Appointment booking form">
+
+      <!-- ============ STEP 1: Service ============ -->
+      <fieldset class="appt-step is-active" data-step="1">
+        <legend>What are you booking?</legend>
+        <p class="step-help">Pick the closest match. You can add details in Step 3, and we'll help figure out the rest when we call back.</p>
+
+        <div class="svc-picker">
+          <label class="svc-pick"><input type="radio" name="service" value="checkup" required><span class="svc-pick-inner"><b>Dental checkup</b><em>Free first visit · 25–30 min</em></span></label>
+          <label class="svc-pick"><input type="radio" name="service" value="cleaning"><span class="svc-pick-inner"><b>Teeth cleaning</b><em>Scaling &amp; polishing · from ₹800</em></span></label>
+          <label class="svc-pick"><input type="radio" name="service" value="rct"><span class="svc-pick-inner"><b>Root canal</b><em>Single sitting · from ₹4,500</em></span></label>
+          <label class="svc-pick"><input type="radio" name="service" value="kids"><span class="svc-pick-inner"><b>Kids' checkup</b><em>Ages 3+ · from ₹500</em></span></label>
+          <label class="svc-pick"><input type="radio" name="service" value="aligners"><span class="svc-pick-inner"><b>Invisible aligners</b><em>Free consult · plan from ₹75,000</em></span></label>
+          <label class="svc-pick"><input type="radio" name="service" value="implants"><span class="svc-pick-inner"><b>Dental implants</b><em>Free consult · from ₹28,000 / implant</em></span></label>
+          <label class="svc-pick"><input type="radio" name="service" value="whitening"><span class="svc-pick-inner"><b>Teeth whitening</b><em>60 min in-chair · from ₹6,500</em></span></label>
+          <label class="svc-pick"><input type="radio" name="service" value="extraction"><span class="svc-pick-inner"><b>Extraction / wisdom tooth</b><em>Panoramic X-ray included</em></span></label>
+          <label class="svc-pick svc-pick-alert"><input type="radio" name="service" value="emergency"><span class="svc-pick-inner"><b>Emergency</b><em>Pain, chipped tooth, swelling</em></span></label>
+          <label class="svc-pick"><input type="radio" name="service" value="other"><span class="svc-pick-inner"><b>Something else</b><em>Tell us in Step 3</em></span></label>
+        </div>
+
+        <div class="appt-nav">
+          <span></span>
+          <button type="button" class="btn-teal" data-next="2">Next: pick a time <i class="ic-circle white" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
+        </div>
+      </fieldset>
+
+      <!-- ============ STEP 2: Time ============ -->
+      <fieldset class="appt-step" data-step="2">
+        <legend>When would you like to come in?</legend>
+        <p class="step-help">Pick a broad window — we'll confirm the exact time on the callback. Same-day slots almost always available.</p>
+
+        <div class="cf-row cf-row-2">
+          <label class="cf-field">
+            <span>Preferred day</span>
+            <select name="day">
+              <option value="today">Today</option>
+              <option value="tomorrow">Tomorrow</option>
+              <option value="this-week">This week</option>
+              <option value="weekend">This weekend</option>
+              <option value="next-week">Next week</option>
+              <option value="flexible">I'm flexible</option>
+            </select>
+          </label>
+          <label class="cf-field">
+            <span>Preferred time slot</span>
+            <select name="slot">
+              <option value="anytime">Any time</option>
+              <option value="morning">Morning (9 am – 12 pm)</option>
+              <option value="afternoon">Afternoon (12 pm – 4 pm)</option>
+              <option value="evening">Evening (4 pm – 9 pm)</option>
+              <option value="sunday">Sunday morning (9 am – 2 pm)</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="cf-field">
+          <span>Preferred dentist</span>
+          <select name="doctor">
+            <option value="">Any available dentist</option>
+            <option value="priya">Dr Priya Ramesh — Lead / General &amp; Implants</option>
+            <option value="arjun">Dr Arjun Menon — Kids' Dentistry</option>
+            <option value="kavya">Dr Kavya Iyer — Orthodontics / Aligners</option>
+          </select>
+        </label>
+
+        <div class="appt-nav">
+          <button type="button" class="btn-ghost" data-prev="1">← Back</button>
+          <button type="button" class="btn-teal" data-next="3">Next: your details <i class="ic-circle white" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
+        </div>
+      </fieldset>
+
+      <!-- ============ STEP 3: Details ============ -->
+      <fieldset class="appt-step" data-step="3">
+        <legend>How can we reach you?</legend>
+        <p class="step-help">Your details stay with Dentora — we don't share them with anyone.</p>
+
+        <div class="cf-row cf-row-2">
+          <label class="cf-field"><span>Full name*</span><input type="text" name="name" required autocomplete="name" placeholder="e.g. Aparna Ramesh"></label>
+          <label class="cf-field"><span>Phone number*</span><input type="tel" name="phone" required inputmode="tel" autocomplete="tel" placeholder="+91 98XXX XXXXX"></label>
+        </div>
+        <div class="cf-row cf-row-2">
+          <label class="cf-field"><span>Email (optional)</span><input type="email" name="email" autocomplete="email" placeholder="you@example.com"></label>
+          <label class="cf-field"><span>Preferred contact</span>
+            <select name="contact_pref">
+              <option value="call">Call me</option>
+              <option value="whatsapp">WhatsApp me</option>
+              <option value="either">Either is fine</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="cf-field"><span>Anything we should know? (insurance, previous treatments, anxiety, kids' age…)</span>
+          <textarea name="notes" rows="4" placeholder="e.g. Have Star Health insurance — please pre-check. My daughter is 6 and this will be her first visit. I'm anxious about the drill."></textarea>
+        </label>
+
+        <label class="cf-check"><input type="checkbox" required><span>I'm okay with Dentora contacting me back to confirm this appointment.</span></label>
+
+        <div class="appt-nav">
+          <button type="button" class="btn-ghost" data-prev="2">← Back</button>
+          <button type="submit" class="btn-teal">Request my appointment <i class="ic-circle white" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
+        </div>
+      </fieldset>
+
+      <!-- ============ Confirmation ============ -->
+      <div class="appt-thanks" id="apptThanks" hidden>
+        <div class="thanks-inner">
+          <span class="thanks-tick" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" stroke="currentColor" stroke-width="1.5"/><path d="m7 12 3.5 3.5L17 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h2 class="h2">Got it. We'll call you within 2 hours.</h2>
+          <p>Meanwhile — save our number so our callback doesn't land in your spam.</p>
+          <div class="thanks-ctas">
+            <a class="btn-teal" href="tel:+914426260000"><i class="ic-circle white" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.6 5.4c.3-1 1.2-1.7 2.3-1.7h1.6c.9 0 1.7.6 2 1.4l.9 2.6c.2.7 0 1.5-.6 2L9.7 10.9a11.4 11.4 0 0 0 3.4 3.4l1.2-1.1c.5-.5 1.3-.7 2-.5l2.6.9c.8.3 1.4 1.1 1.4 2v1.6c0 1.1-.7 2-1.7 2.3-8.4 2.3-16.3-5.6-14-14z"/></svg></i><span>+91 44 2626 0000</span></a>
+            <a class="btn-wa" href="https://wa.me/914426260000?text=Hi%20Dentora%2C%20I%20just%20booked%20online."><i class="ic-circle wa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.8-.9-2.1-1-.28-.1-.5-.15-.7.15-.2.3-.75.9-.9 1.1-.18.2-.35.2-.65.05a8.5 8.5 0 0 1-2.5-1.55 9.5 9.5 0 0 1-1.75-2.15c-.2-.35 0-.5.15-.65.15-.15.3-.35.5-.55.15-.2.2-.3.3-.5.1-.2.05-.4-.02-.55-.07-.15-.7-1.65-.95-2.25-.25-.6-.5-.5-.7-.5h-.6c-.2 0-.55.07-.85.4-.3.32-1.1 1.08-1.1 2.63 0 1.55 1.15 3.05 1.3 3.25.15.2 2.25 3.45 5.5 4.85 3.25 1.4 3.25.93 3.85.88.6-.05 1.85-.75 2.1-1.5.28-.75.28-1.4.2-1.5-.08-.1-.28-.15-.58-.3zM12 22a10 10 0 0 1-5.05-1.37L2 22l1.42-4.85A10 10 0 1 1 12 22z"/></svg></i><span>WhatsApp us</span></a>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand"><h2 class="h2">Your smile is welcome<br>in Anna Nagar.</h2>
+        <address class="foot-nap"><p><b>Dentora Dental Clinic</b></p><p>No. 42, 2nd Avenue, Block AA,</p><p>Anna Nagar, Chennai — 600 040</p><p><a href="tel:+914426260000">+91 44 2626 0000</a> · <a href="mailto:hello@dentora.in">hello@dentora.in</a></p><p>Mon–Sat 9 am – 9 pm · Sun 9 am – 2 pm</p></address>
+      </div>
+      <div class="foot-news"><p>Prefer email? Get monthly oral-health tips and Anna Nagar clinic updates — no spam.</p><form class="news-form" onsubmit="return false" aria-label="Newsletter signup"><svg class="nf-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="m4 8 7.1 4.6a1.7 1.7 0 0 0 1.8 0L20 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input type="email" placeholder="Your email address" aria-label="Your email address"><button type="submit">Subscribe</button></form></div>
+    </div>
+    <div class="foot-line"></div>
+    <div class="foot-cols">
+      <div class="fcol"><h4>CLINIC</h4><a href="index.html">Home</a><a href="services.html">Services</a><a href="doctors.html">Our Dentist</a><a href="index.html#testimonial">Reviews</a></div>
+      <div class="fcol"><h4>FOR PATIENTS</h4><a href="pricing.html">Pricing &amp; Insurance</a><a href="location.html">Location &amp; Timings</a><a href="appointment.html">Book Appointment</a><a href="faq.html">FAQ</a></div>
+      <div class="fcol"><h4>LEGAL</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cancellation Policy</a><a href="#">Consent Forms</a></div>
+      <div class="fcol fcol-wide"><h4>TALK TO SOMEONE</h4><a class="fmail" href="mailto:hello@dentora.in">hello@dentora.in</a><p class="ffollow">Follow Dentora</p><div class="socials"><a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.5l.4-2.9h-2.9V8.8c0-.85.24-1.42 1.45-1.42h1.55V4.78c-.27-.04-1.2-.12-2.28-.12-2.25 0-3.79 1.37-3.79 3.9v2.14H8v2.9h2.43V21h3.07z" fill="currentColor"/></svg></a><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.7" stroke="currentColor" stroke-width="1.7"/><circle cx="16.9" cy="7.1" r="1.1" fill="currentColor"/></svg></a><a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M21.4 8.2a2.5 2.5 0 0 0-1.75-1.77C18.1 6 12 6 12 6s-6.1 0-7.65.43A2.5 2.5 0 0 0 2.6 8.2C2.2 9.76 2.2 12 2.2 12s0 2.24.4 3.8a2.5 2.5 0 0 0 1.75 1.77C5.9 18 12 18 12 18s6.1 0 7.65-.43a2.5 2.5 0 0 0 1.75-1.77c.4-1.56.4-3.8.4-3.8s0-2.24-.4-3.8zM10.1 14.95v-5.9L15.2 12l-5.1 2.95z" fill="currentColor"/></svg></a></div></div>
+    </div>
+    <div class="wordmark" aria-hidden="true">Dentora</div>
+    <div class="foot-bar"><span>© 2026 Dentora Dental Clinic · Anna Nagar, Chennai</span><span>Made with care in Chennai</span><span><a href="#">Sitemap</a></span></div>
+  </div>
+</footer>
+
+<a class="wa-bubble" href="https://wa.me/914426260000?text=Hi%20Dentora%2C%20I%27d%20like%20to%20book%20an%20appointment." aria-label="Chat with Dentora on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.8-.9-2.1-1-.28-.1-.5-.15-.7.15-.2.3-.75.9-.9 1.1-.18.2-.35.2-.65.05a8.5 8.5 0 0 1-2.5-1.55 9.5 9.5 0 0 1-1.75-2.15c-.2-.35 0-.5.15-.65.15-.15.3-.35.5-.55.15-.2.2-.3.3-.5.1-.2.05-.4-.02-.55-.07-.15-.7-1.65-.95-2.25-.25-.6-.5-.5-.7-.5h-.6c-.2 0-.55.07-.85.4-.3.32-1.1 1.08-1.1 2.63 0 1.55 1.15 3.05 1.3 3.25.15.2 2.25 3.45 5.5 4.85 3.25 1.4 3.25.93 3.85.88.6-.05 1.85-.75 2.1-1.5.28-.75.28-1.4.2-1.5-.08-.1-.28-.15-.58-.3zM12 22a10 10 0 0 1-5.05-1.37L2 22l1.42-4.85A10 10 0 1 1 12 22z"/></svg></a>
+
+<script src="script.js"></script>
+</body>
+</html>
