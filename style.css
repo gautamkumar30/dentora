@@ -113,17 +113,38 @@ p{margin:0}
 .npill:hover{background:rgba(255,255,255,.24);transform:translateY(-1px)}
 .npill.is-active{background:#fff;color:var(--ink);border-color:#fff;font-weight:500}
 
-.btn-white{
-  display:inline-flex;align-items:center;gap:12px;
-  background:#fff;color:var(--ink);
+/* =========================================================
+   Button system — the hero "Book an Appointment" is the canon.
+   Two variants:
+     .btn-white  — white pill · dark text · TEAL ic-circle w/ white arrow
+     .btn-teal   — teal gradient pill · white text · WHITE ic-circle w/ teal arrow
+   Every CTA on the site uses one of these two. Both share layout so they
+   swap 1:1 depending on background. .btn-lg adds vertical breathing room
+   for hero and full-width contexts.
+   ========================================================= */
+.btn-white, .btn-teal{
+  display:inline-flex;align-items:center;gap:14px;
+  padding:7px 7px 7px 22px;
   border-radius:var(--r-pill);
-  font-family:var(--f-body);font-size:14px;font-weight:500;
-  padding:13px 26px;
-  transition:transform .35s var(--ease), box-shadow .35s var(--ease);
-  box-shadow:0 2px 14px rgba(0,0,0,.10);
+  font-family:var(--f-body);font-size:14px;font-weight:500;letter-spacing:-.005em;
+  text-decoration:none;cursor:pointer;border:0;
+  white-space:nowrap;
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease), filter .35s var(--ease);
 }
+.btn-white{background:#fff;color:var(--ink);box-shadow:0 2px 14px rgba(0,0,0,.10)}
 .btn-white:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.18)}
-.nav-cta{padding:14px 28px}
+.btn-teal{
+  background:linear-gradient(180deg,var(--teal-btn-a),var(--teal-btn-b));
+  color:#fff;
+  box-shadow:0 8px 22px -8px rgba(42,168,198,.6), inset 0 1px 0 rgba(255,255,255,.28);
+}
+.btn-teal:hover{transform:translateY(-2px);box-shadow:0 16px 32px -10px rgba(42,168,198,.75), inset 0 1px 0 rgba(255,255,255,.35);filter:brightness(1.05)}
+.btn-teal:disabled,.btn-white:disabled{opacity:.5;pointer-events:none}
+/* Label + icon layout — always label left, icon right */
+.btn-white > span, .btn-teal > span{flex:0 1 auto;min-width:0;order:0}
+.btn-white > .ic-circle, .btn-teal > .ic-circle{order:1}
+/* Nav-cta is a compact right-side utility button (no icon), so keep tighter padding */
+.nav-cta{padding:12px 22px}
 
 /* ---- hero body ---- */
 .hero-body{
@@ -152,15 +173,15 @@ p{margin:0}
 }
 .btn-lg{padding:9px 9px 9px 26px;font-size:15px;gap:18px;align-self:flex-start}
 .ic-circle{
-  width:34px;height:34px;border-radius:50%;
+  width:38px;height:38px;border-radius:50%;
   display:inline-flex;align-items:center;justify-content:center;flex:none;
   transition:transform .4s var(--ease);
 }
 .ic-circle svg{width:18px;height:18px}
 .ic-circle.teal{background:var(--teal);color:#fff}
-.ic-circle.white{background:#fff;color:var(--ink)}
+.ic-circle.white{background:#fff;color:var(--teal)}
 .btn-white:hover .ic-circle, .btn-teal:hover .ic-circle{transform:translateX(3px) rotate(0deg)}
-/* Neutralise the arrow rotation for buttons whose icon is a phone glyph (call CTA) */
+/* Neutralise the arrow-shift on hover for buttons whose icon is a phone glyph (call CTA) */
 .btn-teal.btn-icon-static:hover .ic-circle, .btn-white.btn-icon-static:hover .ic-circle{transform:none}
 
 /* ---- glass video card ---- */
@@ -277,21 +298,7 @@ p{margin:0}
   font-weight:500;line-height:1.14;letter-spacing:-.032em;
 }
 .lede{font-size:clamp(13px,.95vw,14.5px);line-height:1.86;color:var(--grey-1);font-weight:350}
-.btn-teal{
-  display:inline-flex;align-items:center;gap:14px;
-  padding:6px 6px 6px 22px;border-radius:var(--r-pill);
-  background:linear-gradient(180deg,var(--teal-btn-a),var(--teal-btn-b));
-  color:#fff;font-size:14px;font-weight:600;letter-spacing:-.005em;
-  border:0;cursor:pointer;
-  box-shadow:0 10px 26px -12px rgba(42,168,198,.55), inset 0 1px 0 rgba(255,255,255,.25);
-  transition:transform .3s var(--ease), box-shadow .3s var(--ease), filter .3s var(--ease);
-}
-.btn-teal:hover{transform:translateY(-2px);box-shadow:0 16px 34px -14px rgba(42,168,198,.7), inset 0 1px 0 rgba(255,255,255,.3);filter:brightness(1.05)}
-.btn-teal:disabled{opacity:.5;pointer-events:none}
-/* Icon always sits to the RIGHT of the label inside a .btn */
-.btn-teal, .btn-white{white-space:nowrap;text-decoration:none}
-.btn-teal > span, .btn-white > span{flex:0 1 auto;min-width:0;order:0}
-.btn-teal > .ic-circle, .btn-white > .ic-circle{order:1}
+/* .btn-block — full-width variant used inside sidebars */
 .btn-block{display:flex;justify-content:space-between;width:100%}
 
 .arrows{display:flex;gap:10px}
@@ -377,7 +384,7 @@ p{margin:0}
 .cc-btn svg{width:19px;height:19px}
 .cc-end{background:#E23B3B}
 .cc-end:hover{background:#CE2E2E}
-.cc-end svg{transform:rotate(225deg)}
+.cc-end svg{transform:rotate(0deg)}
 
 /* doctor info */
 .doc-name{font-size:clamp(19px,1.84vw,28px);font-weight:500;letter-spacing:-.032em}

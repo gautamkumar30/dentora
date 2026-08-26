@@ -291,32 +291,28 @@
      --------------------------------------------------------- */
   (function testiSlider() {
     // FIXME: replace with real reviews + real photos once permission collected.
-    // Each entry carries its own left/right face URL so both faces refresh with the quote.
+    // Each entry carries its own left face URL so the patient photo refreshes with the quote.
     const data = [
       {
         q: 'Took my seven-year-old for her first cleaning terrified she would cry. The kids’ corner and the way Dr Priya spoke to her put us both at ease. Painless start to finish — and the written treatment plan meant zero surprises at the counter.',
         n: 'Aparna R.', r: 'Kilpauk · kids’ checkup & cleaning · 2024',
-        left:  'https://randomuser.me/api/portraits/women/44.jpg',
-        right: 'https://randomuser.me/api/portraits/women/68.jpg'
+        face: 'https://randomuser.me/api/portraits/women/44.jpg'
       },
       {
         q: 'Put off my root canal for two years dreading the pain. Single sitting, done in 45 minutes, and I drove myself back to work. Only clinic in Anna Nagar that gave me a written cost before starting — no upsell, no surprise add-ons.',
         n: 'Karthik S.', r: 'Nungambakkam · single-sitting root canal · 2024',
-        left:  'https://randomuser.me/api/portraits/men/32.jpg',
-        right: 'https://randomuser.me/api/portraits/women/26.jpg'
+        face: 'https://randomuser.me/api/portraits/men/32.jpg'
       },
       {
         q: 'My father is 68 and nervous about dentists. Dr Priya spent 20 minutes just explaining the implant plan before she touched anything. Cashless with Star Health worked exactly as promised. Whole family shifted to Dentora after that visit.',
         n: 'Meera V.', r: 'Anna Nagar · implant consultation for parent · 2025',
-        left:  'https://randomuser.me/api/portraits/men/76.jpg',
-        right: 'https://randomuser.me/api/portraits/women/72.jpg'
+        face: 'https://randomuser.me/api/portraits/women/72.jpg'
       }
     ];
     const quote = document.querySelector('.testi-quote');
     const name  = document.querySelector('.testi-name');
     const role  = document.querySelector('.testi-role');
     const faceL = document.querySelector('.testi-face');
-    const faceR = document.querySelector('.testi-face2');
     const prev  = document.getElementById('tPrev');
     const next  = document.getElementById('tNext');
     if (!quote || !prev) return;
@@ -325,7 +321,7 @@
     function render(dir) {
       i = (i + dir + data.length) % data.length;
       const d = data[i];
-      [quote, name, role, faceL, faceR].forEach(function (el) {
+      [quote, name, role, faceL].forEach(function (el) {
         if (!el) return;
         el.style.opacity = '0';
         el.style.transform = 'translateY(10px)';
@@ -335,21 +331,19 @@
         quote.innerHTML = d.q.split(/\s+/).map(function (w) { return '<span class="w on">' + w + '</span>'; }).join(' ');
         name.textContent = d.n;
         role.textContent = d.r;
-        if (faceL) { faceL.style.backgroundImage = 'url("' + d.left  + '")'; faceL.dataset.imgLoaded = '1'; }
-        if (faceR) { faceR.style.backgroundImage = 'url("' + d.right + '")'; faceR.dataset.imgLoaded = '1'; }
+        if (faceL) { faceL.style.backgroundImage = 'url("' + d.face + '")'; faceL.dataset.imgLoaded = '1'; }
         // refresh the reveal registry so scroll-linking keeps working
         const b = revealBlocks.find(function (x) { return x.el === quote; });
         if (b) b.words = quote.querySelectorAll('.w');
-        [quote, name, role, faceL, faceR].forEach(function (el) {
+        [quote, name, role, faceL].forEach(function (el) {
           if (!el) return;
           el.style.opacity = ''; el.style.transform = '';
         });
       }, 300);
     }
-    // Seed the two faces with slide-0's portraits on first load so the on-page
-    // photos match the visible quote (previously both faces were static).
-    if (faceL) { faceL.style.backgroundImage = 'url("' + data[0].left  + '")'; faceL.dataset.imgLoaded = '1'; }
-    if (faceR) { faceR.style.backgroundImage = 'url("' + data[0].right + '")'; faceR.dataset.imgLoaded = '1'; }
+    // Seed the face with slide-0's portrait on first load so the visible photo
+    // matches the visible quote.
+    if (faceL) { faceL.style.backgroundImage = 'url("' + data[0].face + '")'; faceL.dataset.imgLoaded = '1'; }
     next.addEventListener('click', function () { render(1); });
     prev.addEventListener('click', function () { render(-1); });
   })();
