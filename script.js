@@ -240,79 +240,116 @@
     const next = document.getElementById('whyNext');
     if (!rail || !track) return;
 
-    let index = 0;
-    // matches the reference: the deck starts slightly scrolled so card 1 is clipped
-    const START_OFFSET = Math.round(Math.min(150, rail.clientWidth * 0.108));
+    const GAP = 16;
+    // Duplicate the original card set once so scrolling past the end shows more
+    // cards instead of empty rail. When we cross the boundary we invisibly reset.
+    const originalCount = track.children.length;
+    const originals = Array.prototype.slice.call(track.children);
+    originals.forEach(function (c) { track.appendChild(c.cloneNode(true)); });
 
-    function maxIndex() {
+    let index = 0;
+    let animating = false;
+
+    function cardOffset(i) {
       const cards = track.children;
-      let w = 0;
-      for (let i = 0; i < cards.length; i++) w += cards[i].offsetWidth + 16;
-      const over = w - rail.clientWidth + START_OFFSET;
-      return Math.max(0, Math.ceil(over / 320));
+      let x = 0;
+      for (let k = 0; k < i && k < cards.length; k++) x += cards[k].offsetWidth + GAP;
+      return x;
     }
-    function step(i) {
-      const c = track.children[Math.min(i, track.children.length - 1)];
-      return c ? c.offsetWidth + 16 : 320;
+    function apply(withTransition) {
+      track.style.transition = withTransition === false ? 'none' : '';
+      track.style.transform = 'translate3d(' + (-cardOffset(index)) + 'px,0,0)';
     }
-    function apply() {
-      let x = START_OFFSET;
-      for (let i = 0; i < index; i++) x += step(i);
-      const cards = track.children;
-      let total = 0;
-      for (let i = 0; i < cards.length; i++) total += cards[i].offsetWidth + 16;
-      x = Math.min(x, Math.max(0, total - rail.clientWidth + 16));
-      track.style.transform = 'translate3d(' + (-x) + 'px,0,0)';
-      prev.disabled = index <= 0 && START_OFFSET === 0;
-      next.disabled = index >= maxIndex();
+    function go(dir) {
+      if (animating) return;
+      animating = true;
+      index += dir;
+      apply(true);
+      // After the transition, if we've walked into the cloned set, snap back
+      // to the equivalent position in the first set with transition disabled.
+      const onEnd = function () {
+        track.removeEventListener('transitionend', onEnd);
+        if (index >= originalCount) { index -= originalCount; apply(false); }
+        else if (index < 0)          { index += originalCount; apply(false); }
+        // force reflow so the next apply() re-enables the transition cleanly
+        void track.offsetWidth;
+        track.style.transition = '';
+        animating = false;
+      };
+      track.addEventListener('transitionend', onEnd);
+      // safety timeout in case transitionend never fires
+      setTimeout(onEnd, 900);
     }
-    next.addEventListener('click', function () { index = Math.min(index + 1, maxIndex()); apply(); });
-    prev.addEventListener('click', function () { index = Math.max(index - 1, 0); apply(); });
-    window.addEventListener('resize', apply);
-    requestAnimationFrame(apply);
+    next.addEventListener('click', function () { go(1); });
+    prev.addEventListener('click', function () { go(-1); });
+    window.addEventListener('resize', function () { apply(false); });
+    requestAnimationFrame(function () { apply(false); });
   })();
 
   /* ---------------------------------------------------------
      7. TESTIMONIAL SLIDER
      --------------------------------------------------------- */
   (function testiSlider() {
-    // FIXME: replace with real reviews once permission collected — keep 30–50 word length + attribution format
+    // FIXME: replace with real reviews + real photos once permission collected.
+    // Each entry carries its own left/right face URL so both faces refresh with the quote.
     const data = [
       {
         q: 'Took my seven-year-old for her first cleaning terrified she would cry. The kids’ corner and the way Dr Priya spoke to her put us both at ease. Painless start to finish — and the written treatment plan meant zero surprises at the counter.',
-        n: 'Aparna R.', r: 'Kilpauk · kids’ checkup & cleaning · 2024'
+        n: 'Aparna R.', r: 'Kilpauk · kids’ checkup & cleaning · 2024',
+        left:  'https://randomuser.me/api/portraits/women/44.jpg',
+        right: 'https://randomuser.me/api/portraits/women/68.jpg'
       },
       {
         q: 'Put off my root canal for two years dreading the pain. Single sitting, done in 45 minutes, and I drove myself back to work. Only clinic in Anna Nagar that gave me a written cost before starting — no upsell, no surprise add-ons.',
-        n: 'Karthik S.', r: 'Nungambakkam · single-sitting root canal · 2024'
+        n: 'Karthik S.', r: 'Nungambakkam · single-sitting root canal · 2024',
+        left:  'https://randomuser.me/api/portraits/men/32.jpg',
+        right: 'https://randomuser.me/api/portraits/women/26.jpg'
       },
       {
         q: 'My father is 68 and nervous about dentists. Dr Priya spent 20 minutes just explaining the implant plan before she touched anything. Cashless with Star Health worked exactly as promised. Whole family shifted to Dentora after that visit.',
-        n: 'Meera V.', r: 'Anna Nagar · implant consultation for parent · 2025'
+        n: 'Meera V.', r: 'Anna Nagar · implant consultation for parent · 2025',
+        left:  'https://randomuser.me/api/portraits/men/76.jpg',
+        right: 'https://randomuser.me/api/portraits/women/72.jpg'
       }
     ];
     const quote = document.querySelector('.testi-quote');
-    const name = document.querySelector('.testi-name');
-    const role = document.querySelector('.testi-role');
-    const prev = document.getElementById('tPrev');
-    const next = document.getElementById('tNext');
+    const name  = document.querySelector('.testi-name');
+    const role  = document.querySelector('.testi-role');
+    const faceL = document.querySelector('.testi-face');
+    const faceR = document.querySelector('.testi-face2');
+    const prev  = document.getElementById('tPrev');
+    const next  = document.getElementById('tNext');
     if (!quote || !prev) return;
     let i = 0;
 
     function render(dir) {
       i = (i + dir + data.length) % data.length;
       const d = data[i];
-      [quote, name, role].forEach(function (el) { el.style.opacity = '0'; el.style.transform = 'translateY(10px)'; el.style.transition = 'opacity .3s, transform .3s'; });
+      [quote, name, role, faceL, faceR].forEach(function (el) {
+        if (!el) return;
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(10px)';
+        el.style.transition = 'opacity .3s, transform .3s';
+      });
       setTimeout(function () {
         quote.innerHTML = d.q.split(/\s+/).map(function (w) { return '<span class="w on">' + w + '</span>'; }).join(' ');
         name.textContent = d.n;
         role.textContent = d.r;
+        if (faceL) { faceL.style.backgroundImage = 'url("' + d.left  + '")'; faceL.dataset.imgLoaded = '1'; }
+        if (faceR) { faceR.style.backgroundImage = 'url("' + d.right + '")'; faceR.dataset.imgLoaded = '1'; }
         // refresh the reveal registry so scroll-linking keeps working
         const b = revealBlocks.find(function (x) { return x.el === quote; });
         if (b) b.words = quote.querySelectorAll('.w');
-        [quote, name, role].forEach(function (el) { el.style.opacity = ''; el.style.transform = ''; });
+        [quote, name, role, faceL, faceR].forEach(function (el) {
+          if (!el) return;
+          el.style.opacity = ''; el.style.transform = '';
+        });
       }, 300);
     }
+    // Seed the two faces with slide-0's portraits on first load so the on-page
+    // photos match the visible quote (previously both faces were static).
+    if (faceL) { faceL.style.backgroundImage = 'url("' + data[0].left  + '")'; faceL.dataset.imgLoaded = '1'; }
+    if (faceR) { faceR.style.backgroundImage = 'url("' + data[0].right + '")'; faceR.dataset.imgLoaded = '1'; }
     next.addEventListener('click', function () { render(1); });
     prev.addEventListener('click', function () { render(-1); });
   })();

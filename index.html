@@ -349,7 +349,7 @@
           <p class="stats-label" data-anim="rise" data-i18n="about.stats.label">Numbers Anna Nagar patients keep coming back for</p>
           <div class="stat-row">
             <div class="stat" data-anim="rise"><b data-count="15" data-suffix=" yrs">15 yrs</b><span data-i18n="about.stats.years">In the neighbourhood</span></div>
-            <div class="stat" data-anim="rise"><b data-count="20" data-suffix="k+">20k+</b><span data-i18n="about.stats.patients">Patients treated</span></div>
+            <div class="stat" data-anim="rise"><b data-count="2" data-suffix="K+">2K+</b><span data-i18n="about.stats.patients">Patients treated</span></div>
             <div class="stat" data-anim="rise"><b data-count="4.9" data-suffix=" ★">4.9 ★</b><span data-i18n="about.stats.rating">380+ Google reviews</span></div>
           </div>
         </div>
@@ -676,13 +676,11 @@
         </a>
       </div>
       <div class="loc-right" data-anim="rise">
-        <!-- FIXME: replace with real embedded Google Map iframe once GBP listing is confirmed -->
-        <div class="map-placeholder" role="img" aria-label="Map placeholder for Dentora clinic location in Anna Nagar">
-          <div class="map-inner">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg>
-            <p data-i18n="loc.map.placeholder">Anna Nagar · Block AA</p>
-          </div>
-        </div>
+        <!-- FIXME: swap this iframe for the clinic's own Google Business Profile embed when ready.
+             Current iframe points at Anna Nagar Tower Park as the nearest recognisable landmark. -->
+        <iframe class="map-embed" title="Map — Anna Nagar Tower Park (near Dentora)"
+                src="https://www.google.com/maps?q=Anna+Nagar+Tower+Park,+Chennai&output=embed&z=15"
+                loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </div>
     </div>
   </section>
@@ -738,8 +736,9 @@
             <option value="implants" data-i18n="ct.form.opt.implants">Dental implants</option>
             <option value="other" data-i18n="ct.form.opt.other">Something else</option>
           </select>
-          <button type="submit" class="ct-submit" data-i18n="ct.form.submit">
-            Request a callback
+          <button type="submit" class="btn-teal ct-submit">
+            <span data-i18n="ct.form.submit">Request a callback</span>
+            <i class="ic-circle white" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
           </button>
           <p class="ct-note" data-i18n="ct.form.note">We'll call you back within 2 hours.</p>
         </form>
