@@ -107,9 +107,19 @@
 <div class="site" id="site">
 
   <!-- ================= HERO ================= -->
+  <!-- Scroll-scrub wrapper: 250vh tall so the .hero inside pins for ~1.5 viewports of scroll
+       while the WebP frame sequence advances. Falls back to a static image on narrow screens,
+       prefers-reduced-motion, or if the frames fail to preload. -->
+  <div class="hero-scroll">
   <section class="hero" id="home">
     <div class="hero-media">
-      <div class="hero-img ph" data-ph="hero" role="img" aria-label="Close-up of a gentle dental check-up at Dentora Anna Nagar"></div>
+      <!-- Static poster: shown until the canvas signals ready. On the mobile / reduced-motion
+           fallback path, JS swaps this src to frame_100.webp so the resting frame is visible. -->
+      <img class="hero-poster" id="heroPoster"
+           src="public/frames/hero/frame_000.webp"
+           alt="Dental checkup at Dentora Anna Nagar"
+           width="1280" height="720" decoding="async" fetchpriority="high">
+      <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
       <div class="hero-scrim"></div>
     </div>
 
@@ -203,6 +213,7 @@
       <span class="hb-right">Scroll for More</span>
     </div>
   </section>
+  </div><!-- /.hero-scroll -->
 
   <!-- ================= TRUST BAR (NEW) ================= -->
   <section class="trustbar" aria-label="Why patients trust Dentora">

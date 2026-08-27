@@ -496,4 +496,142 @@
     window.addEventListener('scroll', spy, { passive: true });
     spy();
   })();
+
+  /* ---------------------------------------------------------
+     13. HERO SCROLL-SCRUB FRAME SEQUENCE (Apple-product-page style)
+     ---------------------------------------------------------
+     101 WebP frames under public/frames/hero/ pinned by a 250vh spacer.
+     Scroll → target index (0..100). rAF → lerp current toward target
+     with factor 0.12 → redraw canvas only when Math.round(current)
+     changes. Cover-fit + LEFT-third crop bias so the headline stays
+     clear. devicePixelRatio-aware.
+
+     Fallback:
+       - viewports < 768px OR prefers-reduced-motion → skip the scrub
+         entirely; poster src is swapped to frame_100 (resting frame)
+         and no frames are downloaded.
+       - if any frame fails to decode we tolerate the gap and draw the
+         nearest neighbour that did load.
+   --------------------------------------------------------- */
+  (function heroScrollScrub() {
+    const canvas = document.getElementById('heroCanvas');
+    const poster = document.getElementById('heroPoster');
+    const spacer = document.querySelector('.hero-scroll');
+    const heroEl = document.querySelector('.hero');
+    if (!canvas || !spacer || !heroEl || !poster) return;
+
+    const FRAME_COUNT = 101;
+    const framePath = function (i) {
+      return 'public/frames/hero/frame_' + String(i).padStart(3, '0') + '.webp';
+    };
+    const CROP_X = 0.15; // ← left-third bias: 0 = flush left, 0.5 = centered
+
+    // Fallback paths — skip the sequence entirely.
+    const mediaMobile  = window.matchMedia('(max-width: 768px)');
+    const mediaReduce  = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mediaMobile.matches || mediaReduce.matches || !canvas.getContext) {
+      poster.src = framePath(FRAME_COUNT - 1);
+      return;
+    }
+
+    // Preload all frames as decoded Image objects. Tolerate individual failures.
+    const frames = new Array(FRAME_COUNT);
+    function loadOne(i) {
+      return new Promise(function (resolve) {
+        const img = new Image();
+        img.onload = function () {
+          const p = img.decode ? img.decode().catch(function () {}) : Promise.resolve();
+          p.then(function () { frames[i] = img; resolve(); });
+        };
+        img.onerror = function () { resolve(); };
+        img.src = framePath(i);
+      });
+    }
+    const loaders = [];
+    for (let i = 0; i < FRAME_COUNT; i++) loaders.push(loadOne(i));
+
+    Promise.all(loaders).then(function () {
+      // If frame_0 failed too, we have no baseline — bail to poster fallback.
+      let baseline = -1;
+      for (let i = 0; i < FRAME_COUNT; i++) { if (frames[i]) { baseline = i; break; } }
+      if (baseline < 0) { poster.src = framePath(FRAME_COUNT - 1); return; }
+      start(baseline);
+    });
+
+    function start(baseline) {
+      const ctx = canvas.getContext('2d');
+      let cw = 0, ch = 0, dpr = 1;
+
+      function resize() {
+        dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        cw = Math.max(1, Math.round(rect.width));
+        ch = Math.max(1, Math.round(rect.height));
+        canvas.width  = Math.round(cw * dpr);
+        canvas.height = Math.round(ch * dpr);
+        // Re-draw the latest known frame at the new size.
+        draw(Math.round(current));
+      }
+
+      // Cover-fit draw with LEFT-third bias. Nearest neighbour if the target
+      // frame failed to load.
+      function draw(idx) {
+        let img = frames[idx];
+        if (!img) {
+          for (let step = 1; step < FRAME_COUNT; step++) {
+            if (frames[idx - step]) { img = frames[idx - step]; break; }
+            if (frames[idx + step]) { img = frames[idx + step]; break; }
+          }
+          if (!img) return;
+        }
+        const iw = img.naturalWidth, ih = img.naturalHeight;
+        const scale = Math.max(cw / iw, ch / ih);
+        const dw = iw * scale, dh = ih * scale;
+        const dx = (cw - dw) * CROP_X;
+        const dy = (ch - dh) * 0.5;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, cw, ch);
+        ctx.drawImage(img, dx, dy, dw, dh);
+      }
+
+      // Map scroll progress through the spacer → target frame index.
+      function computeTarget() {
+        const rect = spacer.getBoundingClientRect();
+        const heroH = heroEl.getBoundingClientRect().height;
+        const scrubRange = rect.height - heroH;   // how much scroll drives the sequence
+        if (scrubRange <= 0) return 0;
+        // rect.top is 0 when the spacer's top reaches the viewport top; goes negative
+        // as we scroll further. progress = 0..1 across scrubRange.
+        const progress = Math.min(1, Math.max(0, -rect.top / scrubRange));
+        return progress * (FRAME_COUNT - 1);
+      }
+
+      // rAF lerp loop. Only redraws when the rounded index changes.
+      let target = 0, current = baseline, lastDrawn = -1, running = false;
+      function tick() {
+        current += (target - current) * 0.12;
+        if (Math.abs(target - current) < 0.01) current = target;
+        const idx = Math.round(current);
+        if (idx !== lastDrawn) {
+          draw(idx);
+          lastDrawn = idx;
+        }
+        if (current !== target) requestAnimationFrame(tick);
+        else running = false;
+      }
+      function schedule() {
+        target = computeTarget();
+        if (!running) { running = true; requestAnimationFrame(tick); }
+      }
+
+      // Wire it up.
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', function () { resize(); schedule(); });
+      resize();
+      draw(baseline);
+      canvas.classList.add('is-ready');
+      // First-paint sync so the initial index reflects the current scroll position.
+      schedule();
+    }
+  })();
 })();

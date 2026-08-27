@@ -57,34 +57,72 @@ h1,h2,h3,h4{margin:0;font-family:var(--f-display);font-weight:500;letter-spacing
 p{margin:0}
 
 .shell{min-height:100vh;position:relative}
-.site{position:relative;background:var(--page);overflow:hidden}
+/* overflow-x:clip contains any horizontal overflow (giant footer wordmark) without
+   creating a scroll container — critical because ancestors with `overflow:hidden`
+   would break `position:sticky` inside the hero scroll-scrub. */
+.site{position:relative;background:var(--page);overflow-x:clip}
 .wrap{padding-inline:var(--pad)}
 
 /* =========================================================
    HERO
    ========================================================= */
+/* Scroll-scrub spacer — 250vh tall. The .hero inside sticks at the top and its
+   background canvas advances through the WebP sequence over ~1.5 viewports of
+   scroll before the trust bar naturally appears below. */
+.hero-scroll{position:relative;height:250vh}
+
 .hero{
-  position:relative;
+  /* Sticky pin. `top` matches the 10px hero-inset so the white frame stays visible. */
+  position:sticky;top:var(--hero-inset);
   margin:var(--hero-inset);
   border-radius:var(--r-hero);
   overflow:hidden;
-  min-height:clamp(600px, 61.7vw, 940px);
+  height:calc(100vh - (var(--hero-inset) * 2));
   --hpad:calc(var(--pad) - var(--hero-inset));
   display:flex;flex-direction:column;
   color:#fff;
   isolation:isolate;
 }
 .hero-media{position:absolute;inset:0;z-index:-2;overflow:hidden}
-.hero-img{
-  position:absolute;inset:-4%;
-  animation:kenburns 22s var(--ease) infinite alternate;
+
+/* Static poster: first frame (loading state) or last frame (mobile / reduced-motion
+   fallback). Left-biased object-position so the headline stays clear even when a
+   16:9 frame is scaled to fill a wider viewport. */
+.hero-poster{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:15% center;
+  display:block;pointer-events:none;
 }
-@keyframes kenburns{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(-1.5%,-1%,0)}}
+/* Scrub canvas: sits over the poster, fades in once the frame set is decoded so
+   there's never a flash of empty canvas. Below the scrim (z-index -1) via .hero-media
+   already being z-index:-2. */
+.hero-canvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  display:block;pointer-events:none;
+  opacity:0;transition:opacity .4s var(--ease);
+}
+.hero-canvas.is-ready{opacity:1}
+
 .hero-scrim{
   position:absolute;inset:0;z-index:-1;
   background:
-    linear-gradient(90deg, rgba(10,22,26,.82) 0%, rgba(12,26,30,.52) 34%, rgba(10,20,24,.10) 62%, rgba(0,0,0,.35) 100%),
+    /* Tuned slightly stronger on the left so white type holds against the
+       upper-left brightness of frame_000. */
+    linear-gradient(90deg, rgba(10,22,26,.88) 0%, rgba(12,26,30,.58) 34%, rgba(10,20,24,.10) 62%, rgba(0,0,0,.35) 100%),
     linear-gradient(180deg, rgba(6,16,20,.42) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,.55) 100%);
+}
+
+/* Mobile / reduced-motion fallback — skip the sequence entirely.
+   Hero returns to its old "natural height, no pin" behaviour with just the
+   poster image (JS swaps its src to frame_100.webp on this path). */
+@media (max-width:768px), (prefers-reduced-motion:reduce){
+  .hero-scroll{height:auto}
+  .hero{
+    position:static;
+    height:auto;
+    min-height:clamp(560px, 90vw, 720px);
+  }
+  .hero-canvas{display:none}
 }
 
 /* ---- nav ---- */
